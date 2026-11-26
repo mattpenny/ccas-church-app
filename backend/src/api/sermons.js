@@ -509,15 +509,18 @@ export async function getSermonAudio(request, env, params) {
             });
         }
 
-        const object = await env.R2.get(results[0].audio_key);
-        if (!object) {
+        const audioKey = results[0].audio_key;
+
+        // 先取得檔案總大小（R2 head 不讀取內容，成本低）
+        const head = await env.R2.head(audioKey);
+        if (!head) {
             return new Response(JSON.stringify({ success: false, error: '音頻檔案不存在' }), {
                 status: 404,
                 headers: { 'Content-Type': 'application/json', ...cors(request) }
             });
         }
 
-        const size = object.size;
+        const size = head.size;
         const commonHeaders = {
             'Content-Type': 'audio/mpeg',
             'Accept-Ranges': 'bytes',
@@ -525,28 +528,72 @@ export async function getSermonAudio(request, env, params) {
             ...cors(request)
         };
 
+        // 解析 Range 請求（Apple Podcasts / 瀏覽器會用 bytes=0- 先探測是否支援 byte range）
         const rangeHeader = request.headers.get('Range');
+        let rangeStart = null;
+        let rangeEnd = null;
+
         if (rangeHeader) {
-            const match = /bytes=(\d*)-(\d*)/.exec(rangeHeader);
-            if (match && (match[1] || match[2])) {
-                let start = match[1] ? parseInt(match[1], 10) : 0;
-                let end = match[2] ? parseInt(match[2], 10) : size - 1;
-                if (end >= size) end = size - 1;
-                const length = end - start + 1;
+            const match = /^\s*bytes=(\d*)-(\d*)\s*$/i.exec(rangeHeader);
+            if (match) {
+                const hasStart = match[1] !== '';
+                const hasEnd = match[2] !== '';
 
-                const chunk = await env.R2.get(results[0].audio_key, {
-                    range: { offset: start, length }
-                });
+                if (hasStart && hasEnd) {
+                    // bytes=START-END
+                    rangeStart = parseInt(match[1], 10);
+                    rangeEnd = Math.min(parseInt(match[2], 10), size - 1);
+                } else if (hasStart) {
+                    // bytes=START-（最常見：App 只要求起點）
+                    rangeStart = parseInt(match[1], 10);
+                    rangeEnd = size - 1;
+                } else if (hasEnd) {
+                    // bytes=-N（最後 N 個位元組）
+                    rangeStart = Math.max(0, size - parseInt(match[2], 10));
+                    rangeEnd = size - 1;
+                }
 
-                return new Response(chunk.body, {
-                    status: 206,
-                    headers: {
-                        ...commonHeaders,
-                        'Content-Range': `bytes ${start}-${end}/${size}`,
-                        'Content-Length': String(length)
-                    }
+                // 不合法的範圍（起點超出檔案大小）→ 依 RFC 回傳 416
+                if (rangeStart !== null && rangeStart >= size) {
+                    return new Response('Range Not Satisfiable', {
+                        status: 416,
+                        headers: { ...commonHeaders, 'Content-Range': `bytes */${size}` }
+                    });
+                }
+            }
+        }
+
+        // --- 回傳 206 Partial Content ---
+        if (rangeStart !== null) {
+            const length = rangeEnd - rangeStart + 1;
+            const chunk = await env.R2.get(audioKey, {
+                range: { offset: rangeStart, length }
+            });
+
+            if (!chunk) {
+                return new Response(JSON.stringify({ success: false, error: '音頻檔案不存在' }), {
+                    status: 404,
+                    headers: { 'Content-Type': 'application/json', ...cors(request) }
                 });
             }
+
+            return new Response(chunk.body, {
+                status: 206,
+                headers: {
+                    ...commonHeaders,
+                    'Content-Range': `bytes ${rangeStart}-${rangeEnd}/${size}`,
+                    'Content-Length': String(length)
+                }
+            });
+        }
+
+        // --- 一般完整下載（無 Range）---
+        const object = await env.R2.get(audioKey);
+        if (!object) {
+            return new Response(JSON.stringify({ success: false, error: '音頻檔案不存在' }), {
+                status: 404,
+                headers: { 'Content-Type': 'application/json', ...cors(request) }
+            });
         }
 
         return new Response(object.body, {
