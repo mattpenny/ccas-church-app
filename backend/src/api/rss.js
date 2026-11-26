@@ -63,6 +63,25 @@ export async function getRssFeed(request, env, params = {}) {
         const podcastEmail = settings.podcast_email || '';
         const channelLink = settings.website_url || 'https://ccacgranadahills.org';
 
+        // 系列封面網址：Apple Podcasts 抓取節目封面時需要帶副檔名的圖片網址
+        // （無副檔名的 /api/series/<id>/cover 會被 Apple 忽略，封面顯示不出来），
+        // 因此一律產生帶副檔名的絕對網址，副檔名取自 R2 封面檔名。
+        const artworkFor = (sid, coverUrlValue, coverKeyValue) => {
+            if (coverKeyValue) {
+                const m = String(coverKeyValue).match(/\.(jpe?g|png)$/i);
+                return `${base}/api/series/${sid}/cover.${m ? m[1].toLowerCase() : 'jpg'}`;
+            }
+            if (coverUrlValue) {
+                const u = String(coverUrlValue).trim();
+                if (!u) return '';
+                const abs = /^https?:\/\//i.test(u) ? u : `${base}${u.startsWith('/') ? u : `/${u}`}`;
+                const cm = abs.match(/\/api\/series\/(\d+)\/cover$/);
+                if (cm) return `${base}/api/series/${cm[1]}/cover.jpg`;
+                return abs;
+            }
+            return '';
+        };
+
         // --- 若為系列 Feed，先讀取系列資訊 ---
         let series = null;
         if (seriesId) {
@@ -82,16 +101,23 @@ export async function getRssFeed(request, env, params = {}) {
         let podcastDesc = podcastDescDefault;
         let channelImage = podcastImage;
         if (series) {
-            // 系列 Feed 標題：可用 podcast_series_title 設定統一覆蓋，否則用系列名稱
-            podcastTitle = settings.podcast_series_title || series.title_en || series.title;
+            // 系列 Feed 標題：一律使用系列名稱。每個系列在播客平台是獨立節目，
+            // 名稱不可共用；不再讀取 podcast_series_title 全域設定
+            // （該舊設定曾令所有系列共用同一個節目名稱）。
+            podcastTitle = series.title || series.title_en;
             podcastDesc = series.description || series.description_en || `${series.title} 系列講道 - ${siteTitle}`;
-            if (series.cover_url) {
-                channelImage = series.cover_url;
-            } else if (series.cover_key) {
-                channelImage = `${base}/api/series/${series.id}/cover`;
+            const seriesArtwork = artworkFor(series.id, series.cover_url, series.cover_key);
+            if (seriesArtwork) {
+                channelImage = seriesArtwork;
             }
         }
         const feedPath = seriesId ? `/feed/series/${seriesId}.xml` : '/feed.xml';
+
+        // Podcast Namespace (PSP-1) 要求的永久唯一識別碼 <podcast:guid>。
+        // 優先使用後台設定值，確保重新部署／換網域後仍保持不變（避免平台上重複建立節目）。
+        // 未設定時，以 feed 本身的 URL 產生一組穩定 GUID。
+        const podcastGuid = String(settings.podcast_guid || '').trim()
+            || `ccac-podcast-${seriesId ? `series-${seriesId}` : 'all'}-${new URL(`${base}${feedPath}`).host.replace(/[^a-z0-9]/gi, '-').toLowerCase()}`;
 
         let sql = `
             SELECT s.*,
@@ -113,11 +139,30 @@ export async function getRssFeed(request, env, params = {}) {
 
         const { results: sermons } = await env.DB.prepare(sql).bind(...binds).all();
 
+        // 系列 Feed 的頻道作者（Apple 顯示為 Artist）：使用該系列講道中最常見的講員，
+        // 而非全域 podcast_author（教會名稱）。總 Feed 則維持教會名稱不變。
+        let channelAuthor = podcastAuthor;
+        if (series) {
+            const speakerCounts = {};
+            (sermons || []).forEach(s => {
+                const sp = String(s.speaker || '').trim();
+                if (sp) speakerCounts[sp] = (speakerCounts[sp] || 0) + 1;
+            });
+            const topSpeaker = Object.keys(speakerCounts)
+                .sort((a, b) => speakerCounts[b] - speakerCounts[a])[0];
+            if (topSpeaker) channelAuthor = topSpeaker;
+        }
+
         const items = (sermons || []).map(s => {
             const audioUrl = `${base}/api/sermons/${s.id}/audio.mp3`;
             const hasVideo = s.video_id && s.video_id !== 'N/A' && s.video_id !== 'dQw4w9WgXcQ';
             const link = hasVideo && s.youtube_url ? s.youtube_url : audioUrl;
-            const image = channelImage || s.series_cover_url || (s.series_cover_key ? `${base}/api/series/${s.series_id}/cover` : '');
+            // 單集封面：優先使用該集的系列封面，其次講道縮圖，最後才退回節目封面
+            // （系列封面已統一處理成 3000x3000 方形，符合 Apple 對單集封面的要求）
+            const episodeImage = artworkFor(s.series_id, s.series_cover_url, s.series_cover_key)
+                || s.thumbnail_url
+                || channelImage
+                || '';
             const description = clampText(s.description || (s.series_title
                 ? `${s.series_title.replace(/系列$/, '')}系列講道`
                 : ''));
@@ -135,14 +180,18 @@ export async function getRssFeed(request, env, params = {}) {
       <itunes:subtitle>${esc(s.series_title || '')}</itunes:subtitle>
       <itunes:summary>${esc(description)}</itunes:summary>
       ${duration ? `<itunes:duration>${duration}</itunes:duration>` : ''}
+      <itunes:episode>${s.sort_order !== null && s.sort_order !== undefined ? Number(s.sort_order) + 1 : s.id}</itunes:episode>
       <itunes:explicit>false</itunes:explicit>
-      ${image ? `<itunes:image href="${esc(image)}"/>` : ''}
+      ${episodeImage ? `<itunes:image href="${esc(episodeImage)}"/>` : ''}
     </item>`;
         }).join('\n');
 
-        // 頻道層級封面：優先使用設定值，其次系列封面，最後用最新一篇講道的封面
+        // 頻道層級封面：優先使用設定值，其次系列封面，再其次講道縮圖
+        // （iTunes/Apple 要求節目封面必填，缺封面會被退件，因此盡量找出一張可用圖片）
         const fallbackArtwork = (sermons || []).map(s =>
-            s.series_cover_url || (s.series_cover_key ? `${base}/api/series/${s.series_id}/cover` : '')
+            artworkFor(s.series_id, s.series_cover_url, s.series_cover_key)
+            || s.thumbnail_url
+            || ''
         ).find(u => u) || '';
         const channelArtwork = channelImage || fallbackArtwork;
 
@@ -154,7 +203,7 @@ export async function getRssFeed(request, env, params = {}) {
         const podcastDescClamped = clampText(podcastDesc);
 
         const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0">
   <channel>
     <title>${esc(podcastTitle)}</title>
     <link>${esc(channelLink)}</link>
@@ -162,14 +211,20 @@ export async function getRssFeed(request, env, params = {}) {
     <language>zh-tw</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${esc(`${base}${feedPath}`)}" rel="self" type="application/rss+xml"/>
-    <itunes:author>${esc(podcastAuthor)}</itunes:author>
+    <itunes:author>${esc(channelAuthor)}</itunes:author>
     <itunes:summary>${esc(podcastDescClamped)}</itunes:summary>
     ${ownerBlock}
     <itunes:category text="Religion &amp; Spirituality">
       <itunes:category text="Christianity"/>
     </itunes:category>
     <itunes:explicit>false</itunes:explicit>
-    ${channelArtwork ? `\n    <itunes:image href="${esc(channelArtwork)}"/>` : ''}
+    <podcast:guid>${esc(podcastGuid)}</podcast:guid>
+    ${channelArtwork ? `\n    <itunes:image href="${esc(channelArtwork)}"/>
+    <image>
+      <url>${esc(channelArtwork)}</url>
+      <title>${esc(podcastTitle)}</title>
+      <link>${esc(channelLink)}</link>
+    </image>` : ''}
 ${items}
   </channel>
 </rss>`;
