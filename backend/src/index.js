@@ -94,7 +94,8 @@ async function handleRequest(request, env, ctx) {
             if (method === 'PUT' || method === 'PATCH') return updateSeries(request, env, { id });
             if (method === 'DELETE') return deleteSeries(request, env, { id });
         }
-        if (path.match(/^\/api\/series\/\d+\/cover$/)) {
+        // 系列封面（同時支援 .jpg/.jpeg/.png 結尾別名：Apple Podcasts 要求封面網址有副檔名，feed 使用帶副檔名的網址）
+        if (path.match(/^\/api\/series\/\d+\/cover(?:\.(?:jpg|jpeg|png))?$/)) {
             const id = path.split('/')[3];
             if (method === 'GET') return getSeriesCover(request, env, { id });
             if (method === 'POST') return uploadSeriesCover(request, env, { id });
