@@ -2,10 +2,14 @@ import { cors } from '../utils/cors.js';
 import { verifyAuth } from './auth.js';
 
 // 前台可讀取的設定白名單（避免外洩其他後台設定）
-const PUBLIC_KEYS = ['site_title', 'site_description', 'website_url', 'facebook_url', 'give_url'];
+const PUBLIC_KEYS = ['site_title', 'site_description', 'website_url', 'facebook_url', 'give_url', 'podcast_image_url'];
 
 // 可由管理後台「🔗 更新連結」修改的設定
 const EDITABLE_KEYS = ['website_url', 'facebook_url', 'give_url'];
+
+// 可由後台修改、且允許任意字串的 Podcast 設定
+// （podcast_image_url 需為圖片網址；podcast_guid / podcast_title 供 Apple Podcasts 辨識節目）
+const PODCAST_KEYS = ['podcast_image_url', 'podcast_title', 'podcast_author', 'podcast_email', 'podcast_description', 'podcast_guid'];
 
 // 資料庫尚未寫入（或留空）時使用的預設值，與 App 原本的內建值一致
 const DEFAULTS = {
@@ -104,6 +108,29 @@ export async function updateSettings(request, env) {
                 }, 400, request);
             }
             updates.push([key, normalized]);
+        }
+
+        // Podcast 相關設定：文字欄位可自由填寫，但 podcast_image_url 必須是有效網址
+        for (const key of PODCAST_KEYS) {
+            if (!data || !(key in data)) continue;
+            const raw = data[key];
+            if (raw === null || String(raw).trim() === '') {
+                // 允許清空（回復預設 / 移除）
+                updates.push([key, '']);
+                continue;
+            }
+            if (key === 'podcast_image_url') {
+                const normalized = normalizeUrl(raw);
+                if (normalized === null) {
+                    return jsonResponse({
+                        success: false,
+                        error: '封面網址格式不正確，請輸入 http:// 或 https:// 開頭的網址'
+                    }, 400, request);
+                }
+                updates.push([key, normalized]);
+            } else {
+                updates.push([key, String(raw).trim()]);
+            }
         }
 
         if (updates.length === 0) {
