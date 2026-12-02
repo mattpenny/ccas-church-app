@@ -57,6 +57,7 @@ a{text-decoration:none}
 .nav-item{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;
   font-size:12px;color:#a79fb8;cursor:pointer;padding:2px 0}
 .nav-item.active{color:var(--brand);font-weight:700}
+.nav-item svg{width:22px;height:22px;flex:none}
 
 /* ── 頁面大標題 ───────────────────────────── */
 .page-header{padding:20px 2px 2px}
