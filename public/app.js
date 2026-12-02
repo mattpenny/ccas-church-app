@@ -1875,7 +1875,43 @@ async function renderSermons() {
 
     container.innerHTML = html || '<p class="empty-hint">尚無講道資料</p>';
 
-    // 最近講道（原型設計）：最新 5 篇，點擊直接播放
+    // 手機版講道頁保留 v1 行列表（Matt 指定）：同一批系列以行式渲染
+    const rowsEl = document.getElementById('seriesRowsMobile');
+    if (rowsEl) {
+        let rowsHtml = '';
+        publishedSeries.forEach(series => {
+            const items = bySeries.get(series.id) || [];
+            const count = typeof series.sermon_count === 'number' ? series.sermon_count : items.length;
+            const sub = series.subtitle || (count ? '' : '尚未上傳');
+            const cover = seriesCover(series);
+            rowsHtml += `
+            <div class="series-row" onclick="openSeriesDetail(${series.id})">
+                ${cover
+                    ? `<img class="series-row-cover" src="${cover}" alt="${series.title}" loading="lazy">`
+                    : `<div class="series-row-icon" style="background:${seriesGradient(series.id)}">${(series.title || '講').slice(0, 1)}</div>`}
+                <div class="series-row-text">
+                    <h3 class="sr-main">${series.title}</h3>
+                    ${sub ? `<p class="sr-sub">${sub}</p>` : ''}
+                </div>
+                <span class="series-row-count">${count} 篇</span>
+                <span class="series-row-arrow">›</span>
+            </div>`;
+        });
+        if (standalone.length) {
+            rowsHtml += `
+            <div class="series-row" onclick="openStandaloneDetail()">
+                <div class="series-row-icon" style="background:${seriesGradient(null)}">單</div>
+                <div class="series-row-text">
+                    <h3 class="sr-main">單次講道</h3>
+                </div>
+                <span class="series-row-count">${standalone.length} 篇</span>
+                <span class="series-row-arrow">›</span>
+            </div>`;
+        }
+        rowsEl.innerHTML = rowsHtml;
+    }
+
+    // 最近講道（原型設計，桌面版）：最新 5 篇，點擊直接播放
     const recentEl = document.getElementById('recentSermons');
     if (recentEl) {
         const recent = sermons.slice(0, 5).map(raw => transformSermon(raw));
