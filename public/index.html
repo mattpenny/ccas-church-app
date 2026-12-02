@@ -133,23 +133,24 @@
 
             <!-- 1️⃣ 系列列表 -->
             <div id="sermonSeriesView">
-                <div class="phead">
-                    <h1>講道</h1>
-                    <p>按系列瀏覽，或重溫最近的信息</p>
+                <div class="page-header">
+                    <h2>講道</h2>
+                    <p class="page-subtitle">按系列瀏覽講道與大綱</p>
                 </div>
 
                 <section class="block first">
-                    <div class="sec-head"><h2>講道系列</h2></div>
+                    <div class="sec-head desktop-only"><h2>講道系列</h2></div>
                     <div class="series-summary" id="seriesSummary"></div>
+                    <div class="series-group-list" id="seriesRowsMobile"></div>
                     <div class="series-rail" id="seriesListContainer"></div>
                 </section>
 
-                <section class="block">
+                <section class="block desktop-only">
                     <div class="sec-head"><h2>最近講道</h2></div>
                     <div class="rows" id="recentSermons"></div>
                 </section>
 
-                <section class="block">
+                <section class="block desktop-only">
                     <div class="rows podcast-rows">
         <a class="row" href="#" onclick="showPodcastModal();return false"><span class="ic c1"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.85 18.58a9 9 0 1 0-9.7 0" />
   <path d="M8 14a5 5 0 1 1 8 0" />
@@ -187,9 +188,9 @@
 
         <!-- ===== 聖經頁面 ===== -->
         <div class="page" id="page-bible">
-            <div class="phead">
-                <h1>聖經</h1>
-                <p>和合本 / 简体 / KJV · 全書章節閱讀與聆聽</p>
+            <div class="page-header">
+                <h2>聖經</h2>
+                <p class="page-subtitle">和合本 / 简体 / KJV • 全書章節閱讀</p>
             </div>
             <div class="bible-content" id="bibleContent">
                 <!-- 由 JavaScript 動態載入 -->
