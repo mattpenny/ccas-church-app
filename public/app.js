@@ -568,11 +568,24 @@ async function renderHomeLatest() {
     if (!container) return;
 
     const [sermons, seriesList] = await Promise.all([
-        fetchAPI('/api/sermons?limit=1'),
+        fetchAPI('/api/sermons?limit=6'),
         fetchAPI('/api/series')
     ]);
     const published = (sermons || []).filter(s => s.published !== 0);
     if (!published.length) { container.innerHTML = ''; return; }
+
+    const recentEl = document.getElementById('homeRecent');
+    if (recentEl) {
+        const rest = published.slice(1, 6).map(raw => transformSermon(raw));
+        recentEl.innerHTML = rest.map(s => { const sSeries = (seriesList || []).find(x => x.id === s.series_id); const sCover = s.thumbnail || s.series_cover || (sSeries ? seriesCover(sSeries) : null); return `
+            <a class="recent-row" href="#" onclick="switchPage('sermons');openSermonPlayer(${s.id}, 'list', ${s.series_id || 'null'});return false">
+                ${sCover
+                    ? `<img src="${sCover}" alt="${s.title}" loading="lazy">`
+                    : `<span class="recent-thumb-fallback" style="background:${seriesGradient(s.series_id)}">${(s.series_title || s.title || '講').slice(0, 1)}</span>`}
+                <span class="recent-text"><h4>${s.title}</h4><div class="m">${s.speaker} · ${s.date_short}</div></span>
+                <span class="recent-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
+            </a>`; }).join('');
+    }
 
     const s = transformSermon(published[0]);
     const series = (seriesList || []).find(x => x.id === s.series_id);
@@ -596,6 +609,13 @@ async function renderHomeLatest() {
 }
 
 // 首頁「講道系列」格（原型設計）：信息數最多的 8 個系列，點擊直入系列內頁
+function filterSeries(q) {
+    const needle = (q || '').trim();
+    document.querySelectorAll('#seriesListContainer .series-card, #seriesRowsMobile .series-row').forEach(el => {
+        el.style.display = !needle || el.textContent.includes(needle) ? '' : 'none';
+    });
+}
+
 async function renderHomeSeries() {
     const container = document.getElementById('homeSeries');
     if (!container) return;
