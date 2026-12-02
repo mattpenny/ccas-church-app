@@ -508,10 +508,13 @@ async function renderHomeEvents() {
     const publishedEvents = events.filter(e => e.published !== 0);
     const latest = publishedEvents.slice(0, 3);
 
+    const evSec = document.getElementById('homeEventsSection');
     if (latest.length === 0) {
-        container.innerHTML = '<p style="color:var(--text-light);font-size:13px;padding:8px 0;">尚無活動</p>';
+        container.innerHTML = '';
+        if (evSec) evSec.style.display = 'none';
         return;
     }
+    if (evSec) evSec.style.display = '';
 
     container.innerHTML = latest.map(e => {
         const event = transformEvent(e);
@@ -535,10 +538,13 @@ async function renderHomeAnnouncements() {
     const publishedAnn = announcements.filter(a => a.published !== 0);
     const latest = publishedAnn.slice(0, 2);
 
+    const annSec = document.getElementById('homeAnnSection');
     if (latest.length === 0) {
         container.innerHTML = '';
+        if (annSec) annSec.style.display = 'none';
         return;
     }
+    if (annSec) annSec.style.display = '';
 
     container.innerHTML = latest.map(a => {
         const ann = transformAnnouncement(a);
@@ -587,6 +593,30 @@ async function renderHomeLatest() {
             </div>
         </div>
     `;
+}
+
+// 首頁「講道系列」格（原型設計）：信息數最多的 8 個系列，點擊直入系列內頁
+async function renderHomeSeries() {
+    const container = document.getElementById('homeSeries');
+    if (!container) return;
+
+    const seriesList = await fetchAPI('/api/series');
+    const withSermons = (seriesList || [])
+        .filter(x => x.published !== 0 && (x.sermon_count || 0) > 0)
+        .sort((a, b) => (b.sermon_count || 0) - (a.sermon_count || 0))
+        .slice(0, 8);
+    if (!withSermons.length) { container.innerHTML = ''; return; }
+
+    container.innerHTML = withSermons.map(series => {
+        const cover = seriesCover(series);
+        return `
+            <div class="series-card" onclick="switchPage('sermons');openSeriesDetail(${series.id})">
+                ${cover
+                    ? `<img src="${cover}" alt="${series.title}" loading="lazy">`
+                    : `<div class="series-card-fallback" style="background:${seriesGradient(series.id)}">${(series.title || '講').slice(0, 1)}</div>`}
+                <div class="sc-label"><b>${series.title}</b><span>${series.sermon_count} 則信息</span></div>
+            </div>`;
+    }).join('');
 }
 
 async function updateSermonDate() {
@@ -1483,8 +1513,8 @@ async function renderEventsPage() {
                 </div>
                 <div class="event-details">
                     <h4>${event.title}</h4>
-                    <p class="event-time">🕐 ${event.time || '時間待定'}</p>
-                    <p class="event-location">📍 ${event.location || '地點待定'}</p>
+                    <p class="event-time">${event.time || '時間待定'}</p>
+                    <p class="event-location">${event.location || '地點待定'}</p>
                     ${event.description ? `<p class="event-desc">${event.description}</p>` : ''}
                     ${isPast ? '<span class="event-badge past">已結束</span>' : '<span class="event-badge upcoming">即將舉行</span>'}
                 </div>
@@ -1673,6 +1703,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderHomeEvents();
     renderHomeAnnouncements();
     renderHomeLatest();
+    renderHomeSeries();
     renderSermons();
     renderMoreAnnouncements();
     renderEventsPage();
@@ -1687,6 +1718,7 @@ setInterval(() => {
         renderHomeEvents();
         renderHomeAnnouncements();
         renderHomeLatest();
+    renderHomeSeries();
         updateSermonDate();
     } else if (currentPage === 'sermons') {
         if (sermonView === 'list') renderSermons();
@@ -1814,42 +1846,48 @@ async function renderSermons() {
     const summaryParts = [];
     if (publishedSeries.length) summaryParts.push(`共 ${publishedSeries.length} 個系列`);
     summaryParts.push(`${sermons.length} 篇講道`);
-    let html = `<div class="series-summary">${summaryParts.join(' · ')}</div>`;
+    const sumEl = document.getElementById('seriesSummary');
+    if (sumEl) sumEl.textContent = summaryParts.join(' · ');
+    let html = '';
 
-    // 只列「主標題 + 副標題 + 講道數」條目（不展開講道內容，點擊進入系列內頁）
+    // 系列卡片（原型設計：封面 + 系列名 + 信息數），點擊進入系列內頁
     publishedSeries.forEach(series => {
         const items = bySeries.get(series.id) || [];
         // 後端 /api/series 已回傳 sermon_count（已發布講道數），優先使用
         const count = typeof series.sermon_count === 'number' ? series.sermon_count : items.length;
-        const sub = series.subtitle || (count ? '' : '尚未上傳');
         const cover = seriesCover(series);
         html += `
-            <div class="series-row" onclick="openSeriesDetail(${series.id})">
+            <div class="series-card" onclick="openSeriesDetail(${series.id})">
                 ${cover
-                    ? `<img class="series-row-cover" src="${cover}" alt="${series.title}" loading="lazy">`
-                    : `<div class="series-row-icon" style="background:${seriesGradient(series.id)}">${(series.title || '講').slice(0, 1)}</div>`}
-                <div class="series-row-text">
-                    <h3 class="sr-main">${series.title}</h3>
-                    ${sub ? `<p class="sr-sub">${sub}</p>` : ''}
-                </div>
-                <span class="series-row-count">${count} 篇</span>
-                <span class="series-row-arrow">›</span>
+                    ? `<img src="${cover}" alt="${series.title}" loading="lazy">`
+                    : `<div class="series-card-fallback" style="background:${seriesGradient(series.id)}">${(series.title || '講').slice(0, 1)}</div>`}
+                <div class="sc-label"><b>${series.title}</b><span>${count} 則信息</span></div>
             </div>`;
     });
 
     if (standalone.length) {
         html += `
-            <div class="series-row" onclick="openStandaloneDetail()">
-                <div class="series-row-icon" style="background:${seriesGradient(null)}">單</div>
-                <div class="series-row-text">
-                    <h3 class="sr-main">單次講道</h3>
-                </div>
-                <span class="series-row-count">${standalone.length} 篇</span>
-                <span class="series-row-arrow">›</span>
+            <div class="series-card" onclick="openStandaloneDetail()">
+                <div class="series-card-fallback" style="background:${seriesGradient(null)}">單</div>
+                <div class="sc-label"><b>單次講道</b><span>${standalone.length} 則信息</span></div>
             </div>`;
     }
 
     container.innerHTML = html || '<p class="empty-hint">尚無講道資料</p>';
+
+    // 最近講道（原型設計）：最新 5 篇，點擊直接播放
+    const recentEl = document.getElementById('recentSermons');
+    if (recentEl) {
+        const recent = sermons.slice(0, 5).map(raw => transformSermon(raw));
+        recentEl.innerHTML = recent.map(s => `
+            <a class="recent-row" href="#" onclick="openSermonPlayer(${s.id}, '${s.series_id ? 'series' : 'list'}', ${s.series_id || 'null'});return false">
+                ${(s.thumbnail || s.series_cover)
+                    ? `<img src="${s.thumbnail || s.series_cover}" alt="${s.title}" loading="lazy">`
+                    : `<span class="recent-thumb-fallback" style="background:${seriesGradient(s.series_id)}">${(s.title || '講').slice(0, 1)}</span>`}
+                <span class="recent-text"><h4>${s.title}</h4><div class="m">${s.speaker} · ${s.date_short}</div></span>
+                <span class="recent-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
+            </a>`).join('');
+    }
 }
 
 function renderSermonItem(s) {
