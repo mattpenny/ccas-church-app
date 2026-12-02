@@ -1,0 +1,23 @@
+name: Deploy to Cloudflare
+
+# Push 上 master 就自動部署到 Cloudflare Workers（ccac-api）。
+# 需要喺 GitHub repo Settings -> Secrets and variables -> Actions 設定：
+#   CLOUDFLARE_API_TOKEN   (Cloudflare API 令牌，Edit Cloudflare Workers 範本)
+#   CLOUDFLARE_ACCOUNT_ID  (Cloudflare 帳戶 ID)
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy with Wrangler
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
