@@ -53,7 +53,6 @@
         <!-- ===== 首頁 ===== -->
         <div class="page active" id="page-home">
 
-            <!-- 圖片輪播 -->
             <section class="hero-carousel" id="heroCarousel">
                 <div class="carousel-slides" id="carouselSlides">
                     <!-- 圖片由 JavaScript 動態載入 -->
@@ -62,185 +61,68 @@
                 <div class="hero-overlay">
                     <div class="hero-eyebrow">主日崇拜 · SUNDAY WORSHIP</div>
                     <h1 class="hero-title">歡迎來到神的家</h1>
-                    <p class="hero-sub">粵語崇拜 上午 9:00 · 英語 9:00 / 10:45 · 國語 10:45</p>
-                    <button class="hero-cta" onclick="switchPage('sermons')"><svg
-  class="lucide lucide-play"
-  xmlns="http://www.w3.org/2000/svg"
-  width="15"
-  height="15"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <polygon points="6 3 20 12 6 21 6 3" />
-</svg> 收聽最新講道</button>
+                    <p class="hero-sub">粵語崇拜 上午 9:00 · 英語 9:00 / 10:45 · 國語 10:45<br>15950 Chatsworth St, Granada Hills</p>
+                    <div class="hero-ctas">
+                        <button class="hero-cta" onclick="switchPage('sermons')"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" /></svg> 收聽最新講道</button>
+                        <button class="hero-cta ghost" onclick="switchPage('events')">聚會時間</button>
+                    </div>
                 </div>
             </section>
 
-            <!-- 最新講道（由 JavaScript 載入） -->
-            <section class="home-latest-section">
-                <div class="section-header">
-                    <h3>最新講道</h3>
+            <section class="block">
+                <div class="sec-head">
+                    <h2>最新講道</h2>
                     <a href="#" onclick="switchPage('sermons');return false">全部講道 →</a>
                 </div>
                 <div id="homeLatest"></div>
             </section>
 
-            <!-- 講道大綱 -->
-            <section class="sermon-outline-card" onclick="switchPage('sermons')">
-                <div class="card-header">
-                    <span class="card-icon"><svg
-  class="lucide lucide-notebook-pen"
-  xmlns="http://www.w3.org/2000/svg"
-  width="21"
-  height="21"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+            <section class="block">
+                <div class="sec-head">
+                    <h2>講道系列</h2>
+                    <a href="#" onclick="switchPage('sermons');return false">全部系列 →</a>
+                </div>
+                <div class="series-grid" id="homeSeries"></div>
+            </section>
+
+            <section class="block">
+                <div class="sec-head"><h2>教會生活</h2></div>
+                <div class="rows">
+        <a class="row" href="#" onclick="switchPage('sermons');return false"><span class="ic c1"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
   <path d="M2 6h4" />
   <path d="M2 10h4" />
   <path d="M2 14h4" />
   <path d="M2 18h4" />
-  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
-</svg></span>
-                    <h3>講道大綱</h3>
-                    <span class="card-date" id="sermonDate">(載入中...)</span>
-                </div>
-                <p class="card-hint">點擊查看所有講道</p>
-                <div class="card-arrow">→</div>
-            </section>
-
-            <!-- 週報 -->
-            <section class="newsletter-card" onclick="openNewsletter()">
-                <div class="card-header">
-                    <span class="card-icon"><svg
-  class="lucide lucide-newspaper"
-  xmlns="http://www.w3.org/2000/svg"
-  width="21"
-  height="21"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></svg></span><span class="row-text"><b>講道大綱</b><span class="desc">本週講道筆記與經文 <span id="sermonDate"></span></span></span><span class="arr">›</span></a>
+        <a class="row" href="#" onclick="openNewsletter();return false"><span class="ic c2"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
   <path d="M18 14h-8" />
   <path d="M15 18h-5" />
-  <path d="M10 6h8v4h-8V6Z" />
-</svg></span>
-                    <h3>教會週報</h3>
-                    <span class="card-date">CCAC 週報</span>
-                </div>
-                <div class="card-arrow">→</div>
-            </section>
-
-            <!-- 奉獻 -->
-            <section class="give-card" onclick="showModal('give')">
-                <div class="card-header">
-                    <span class="card-icon"><svg
-  class="lucide lucide-heart-handshake"
-  xmlns="http://www.w3.org/2000/svg"
-  width="21"
-  height="21"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+  <path d="M10 6h8v4h-8V6Z" /></svg></span><span class="row-text"><b>教會週報</b><span class="desc">本週消息與代禱事項</span></span><span class="arr">›</span></a>
+        <a class="row" href="#" onclick="showModal('give');return false"><span class="ic red"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
   <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" />
   <path d="m18 15-2-2" />
-  <path d="m15 18-2-2" />
-</svg></span>
-                    <h3>奉獻給 CCAC</h3>
+  <path d="m15 18-2-2" /></svg></span><span class="row-text"><b>奉獻支持</b><span class="desc">以感恩的心回應神的恩典</span></span><span class="arr">›</span></a>
                 </div>
-                <p class="card-sub">以感恩的心回應神的恩典</p>
-                <div class="card-arrow">→</div>
             </section>
 
-            <!-- 公告區域 -->
-            <section class="announcements-section">
-                <div class="section-header">
-                    <h3>最新公告</h3>
+            <section class="block" id="homeAnnSection">
+                <div class="sec-head">
+                    <h2>最新公告</h2>
                     <a href="#" onclick="switchPage('more');return false">查看全部 →</a>
                 </div>
                 <div id="homeAnnouncements"></div>
             </section>
 
-            <!-- 近期活動 -->
-            <section class="events-section">
-                <div class="section-header">
-                    <h3>近期活動</h3>
+            <section class="block" id="homeEventsSection">
+                <div class="sec-head">
+                    <h2>近期活動</h2>
                     <a href="#" onclick="switchPage('events');return false">查看行事曆 →</a>
                 </div>
                 <div id="homeEvents"></div>
             </section>
 
-            <!-- 快速連結 -->
-            <section class="quick-links">
-                <div class="quick-link" onclick="switchPage('sermons')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polygon points="5 3 19 12 5 21 5 3"/>
-                    </svg>
-                    <span>講道</span>
-                </div>
-                <div class="quick-link" onclick="switchPage('bible')">
-                    <svg
-  class="lucide lucide-book-open"
-  xmlns="http://www.w3.org/2000/svg"
-  width="22"
-  height="22"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M12 7v14" />
-  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
-</svg>
-                    <span>聖經</span>
-                </div>
-                <div class="quick-link" onclick="switchPage('events')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                        <line x1="16" y1="2" x2="16" y2="6"/>
-                        <line x1="8" y1="2" x2="8" y2="6"/>
-                        <line x1="3" y1="10" x2="21" y2="10"/>
-                    </svg>
-                    <span>活動</span>
-                </div>
-            </section>
-
-            <!-- 金句 -->
             <section class="verse-block">
-                <div class="verse-cross"><svg
-  class="lucide lucide-cross"
-  xmlns="http://www.w3.org/2000/svg"
-  width="20"
-  height="20"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h4a1 1 0 0 1 1 1v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4a1 1 0 0 1 1-1h4a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-4a1 1 0 0 1-1-1V4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4a1 1 0 0 1-1 1z" />
-</svg></div>
+                <div class="verse-cross"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h4a1 1 0 0 1 1 1v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4a1 1 0 0 1 1-1h4a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-4a1 1 0 0 1-1-1V4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4a1 1 0 0 1-1 1z" /></svg></div>
                 <p>「人對我說：我們往耶和華的殿去，我就歡喜。」</p>
                 <span>詩篇 122:1</span>
             </section>
@@ -251,11 +133,31 @@
 
             <!-- 1️⃣ 系列列表 -->
             <div id="sermonSeriesView">
-                <div class="page-header">
-                    <h2>講道</h2>
-                    <p class="page-subtitle">按系列瀏覽講道與大綱</p>
+                <div class="phead">
+                    <h1>講道</h1>
+                    <p>按系列瀏覽，或重溫最近的信息</p>
                 </div>
-                <div class="series-group-list" id="seriesListContainer"></div>
+
+                <section class="block first">
+                    <div class="sec-head"><h2>講道系列</h2></div>
+                    <div class="series-summary" id="seriesSummary"></div>
+                    <div class="series-rail" id="seriesListContainer"></div>
+                </section>
+
+                <section class="block">
+                    <div class="sec-head"><h2>最近講道</h2></div>
+                    <div class="rows" id="recentSermons"></div>
+                </section>
+
+                <section class="block">
+                    <div class="rows podcast-rows">
+        <a class="row" href="#" onclick="showPodcastModal();return false"><span class="ic c1"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.85 18.58a9 9 0 1 0-9.7 0" />
+  <path d="M8 14a5 5 0 1 1 8 0" />
+  <circle cx="12" cy="11" r="1" />
+  <path d="M13 17a1 1 0 1 0-2 0l.5 4.5a.5.5 0 1 0 1 0Z" /></svg></span><span class="row-text"><b>Apple Podcasts</b><span class="desc">在 Podcast app 訂閱收聽</span></span><span class="arr">›</span></a>
+        <a class="row" href="#" onclick="openExternal('https://open.spotify.com/show/3C0KX3UdfIO0UgtGGhkHdx');return false"><span class="ic spotify"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1db954"/><g stroke="#fff" stroke-width="1.9" stroke-linecap="round" fill="none"><path d="M7.2 9.6c3.2-1 6.7-.7 9.6.9"/><path d="M7.6 12.6c2.7-.8 5.6-.5 8 .9"/><path d="M8 15.4c2.2-.6 4.5-.4 6.5.8"/></g></svg></span><span class="row-text"><b>Spotify</b><span class="desc">在 Spotify 訂閱收聽</span></span><span class="arr">›</span></a>
+                    </div>
+                </section>
             </div>
 
             <!-- 2️⃣ 系列內頁 -->
@@ -285,9 +187,9 @@
 
         <!-- ===== 聖經頁面 ===== -->
         <div class="page" id="page-bible">
-            <div class="page-header">
-                <h2>聖經</h2>
-                <p class="page-subtitle">和合本 / 简体 / KJV • 全書章節閱讀</p>
+            <div class="phead">
+                <h1>聖經</h1>
+                <p>和合本 / 简体 / KJV · 全書章節閱讀與聆聽</p>
             </div>
             <div class="bible-content" id="bibleContent">
                 <!-- 由 JavaScript 動態載入 -->
@@ -296,179 +198,100 @@
 
         <!-- ===== 活動頁面 ===== -->
         <div class="page" id="page-events">
-            <div class="page-header">
-                <h2>活動</h2>
-                <p class="page-subtitle">教會活動與照片</p>
+            <div class="phead">
+                <h1>活動</h1>
+                <p>聚會與教會生活</p>
             </div>
 
-            <!-- 活動照片輪播 -->
             <section class="event-photos-carousel" id="eventPhotosCarousel">
                 <div class="carousel-slides" id="eventPhotosSlides">
                     <!-- 活動照片由 JavaScript 動態載入 -->
                 </div>
                 <div class="carousel-dots" id="eventPhotosDots"></div>
+                <div class="event-photo-cap">主日崇拜 · 每週日</div>
             </section>
 
-            <!-- 活動列表 -->
-            <div class="events-list" id="eventsList">
-                <!-- 活動由 JavaScript 動態載入 -->
-            </div>
+            <section class="block">
+                <div class="sec-head"><h2>即將舉行</h2></div>
+                <div class="events-list" id="eventsList">
+                    <!-- 活動由 JavaScript 動態載入 -->
+                </div>
+            </section>
+
+            <section class="block">
+                <div class="sec-head"><h2>恆常聚會</h2></div>
+                <div class="rows">
+        <a class="row" href="#" onclick="void(0);return false"><span class="ic c1"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg></span><span class="row-text"><b>團契小組</b><span class="desc">週五晚上 7:30 · 各小組</span></span><span class="arr">›</span></a>
+        <a class="row" href="#" onclick="void(0);return false"><span class="ic c2"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <polyline points="12 6 12 12 16 14" /></svg></span><span class="row-text"><b>晨禱會</b><span class="desc">週三上午 6:30 · 禱告室</span></span><span class="arr">›</span></a>
+                </div>
+            </section>
         </div>
 
         <!-- ===== 更多頁面 ===== -->
         <div class="page" id="page-more">
-            <div class="page-header">
-                <h2>更多</h2>
-                <p class="page-subtitle">教會資訊與資源</p>
+            <div class="phead"><h1>更多</h1></div>
+
+            <div class="church-card">
+                <h3>CCAC Granada Hills</h3>
+                <p>Chinese Christian Assembly<br>15950 Chatsworth Street, Granada Hills, CA 91344</p>
             </div>
 
-            <!-- 公告完整列表 -->
-            <section>
-                <div class="info-header">
-                    <span class="info-icon"><svg
-  class="lucide lucide-bell"
-  xmlns="http://www.w3.org/2000/svg"
-  width="20"
-  height="20"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
-  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
-</svg></span>
-                    <span class="info-label">公告</span>
-                </div>
+            <section class="block">
+                <div class="sec-head"><h2>公告</h2></div>
                 <div id="moreAnnouncements"></div>
             </section>
 
-            <!-- 連結 -->
-            <section class="info-card">
-                <div class="info-row" onclick="showModal('about')">
-                    <span class="info-icon"><svg
-  class="lucide lucide-map-pin"
-  xmlns="http://www.w3.org/2000/svg"
-  width="20"
-  height="20"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
-  <circle cx="12" cy="10" r="3" />
-</svg></span>
-                    <span class="info-label">關於我們</span>
-                    <span class="info-arrow">→</span>
+            <section class="block">
+                <div class="rows">
+        <a class="row" href="#" onclick="showModal('about');return false"><span class="ic c1"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" /></svg></span><span class="row-text"><b>關於我們</b><span class="desc">教會簡介與信仰宣言</span></span><span class="arr">›</span></a>
+        <a class="row" href="#" onclick="showModal('about');return false"><span class="ic c1"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <polyline points="12 6 12 12 16 14" /></svg></span><span class="row-text"><b>崇拜與聚會時間</b><span class="desc">粵語 9:00 · 英語 9:00 / 10:45 · 國語 10:45</span></span><span class="arr">›</span></a>
+        <a class="row" href="#" onclick="showModal('about');return false"><span class="ic c1"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></span><span class="row-text"><b>地址與交通</b><span class="desc">15950 Chatsworth St, Granada Hills</span></span><span class="arr">›</span></a>
                 </div>
-                <div class="info-row give-row" onclick="showModal('give')">
-                    <span class="info-icon"><svg
-  class="lucide lucide-heart-handshake"
-  xmlns="http://www.w3.org/2000/svg"
-  width="20"
-  height="20"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            </section>
+
+            <section class="block">
+                <div class="rows">
+        <a class="row" href="#" onclick="switchPage('sermons');return false"><span class="ic c1"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+  <path d="M2 6h4" />
+  <path d="M2 10h4" />
+  <path d="M2 14h4" />
+  <path d="M2 18h4" />
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></svg></span><span class="row-text"><b>講道大綱</b><span class="desc">本週講道筆記與經文</span></span><span class="arr">›</span></a>
+        <a class="row" href="#" onclick="openNewsletter();return false"><span class="ic c2"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+  <path d="M18 14h-8" />
+  <path d="M15 18h-5" />
+  <path d="M10 6h8v4h-8V6Z" /></svg></span><span class="row-text"><b>教會週報</b><span class="desc">本週消息與代禱事項</span></span><span class="arr">›</span></a>
+        <a class="row" href="#" onclick="showModal('give');return false"><span class="ic red"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
   <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" />
   <path d="m18 15-2-2" />
-  <path d="m15 18-2-2" />
-</svg></span>
-                    <span class="info-label">奉獻</span>
-                    <span class="info-arrow">→</span>
-                </div>
-                <div class="info-row" onclick="showToast('電子郵件訂閱功能開發中')">
-                    <span class="info-icon"><svg
-  class="lucide lucide-mail"
-  xmlns="http://www.w3.org/2000/svg"
-  width="20"
-  height="20"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <rect width="20" height="16" x="2" y="4" rx="2" />
-  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-</svg></span>
-                    <span class="info-label">電子郵件訂閱</span>
-                    <span class="info-arrow">→</span>
-                </div>
-                <div class="info-row" onclick="openSiteLink('facebook')">
-                    <span class="info-icon"><svg
-  class="lucide lucide-facebook"
-  xmlns="http://www.w3.org/2000/svg"
-  width="20"
-  height="20"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-</svg></span>
-                    <span class="info-label">Facebook</span>
-                    <span class="info-arrow">→</span>
-                </div>
-                <div class="info-row" onclick="openSiteLink('website')">
-                    <span class="info-icon"><svg
-  class="lucide lucide-globe"
-  xmlns="http://www.w3.org/2000/svg"
-  width="20"
-  height="20"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <circle cx="12" cy="12" r="10" />
-  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-  <path d="M2 12h20" />
-</svg></span>
-                    <span class="info-label">CCAC 網站</span>
-                    <span class="info-arrow">→</span>
-                </div>
-                <div class="info-row podcast-row" onclick="showPodcastModal()">
-                    <span class="info-icon"><svg
-  class="lucide lucide-podcast"
-  xmlns="http://www.w3.org/2000/svg"
-  width="20"
-  height="20"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M16.85 18.58a9 9 0 1 0-9.7 0" />
+  <path d="m15 18-2-2" /></svg></span><span class="row-text"><b>奉獻支持</b><span class="desc">以感恩的心回應神的恩典</span></span><span class="arr">›</span></a>
+        <a class="row" href="#" onclick="showPodcastModal();return false"><span class="ic c1"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.85 18.58a9 9 0 1 0-9.7 0" />
   <path d="M8 14a5 5 0 1 1 8 0" />
   <circle cx="12" cy="11" r="1" />
-  <path d="M13 17a1 1 0 1 0-2 0l.5 4.5a.5.5 0 1 0 1 0Z" />
-</svg></span>
-                    <span class="info-label">播客訂閱 (RSS)</span>
-                    <span class="info-arrow">→</span>
+  <path d="M13 17a1 1 0 1 0-2 0l.5 4.5a.5.5 0 1 0 1 0Z" /></svg></span><span class="row-text"><b>Apple Podcasts</b><span class="desc">訂閱講道 Podcast</span></span><span class="arr">›</span></a>
+        <a class="row" href="#" onclick="openExternal('https://open.spotify.com/show/3C0KX3UdfIO0UgtGGhkHdx');return false"><span class="ic spotify"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1db954"/><g stroke="#fff" stroke-width="1.9" stroke-linecap="round" fill="none"><path d="M7.2 9.6c3.2-1 6.7-.7 9.6.9"/><path d="M7.6 12.6c2.7-.8 5.6-.5 8 .9"/><path d="M8 15.4c2.2-.6 4.5-.4 6.5.8"/></g></svg></span><span class="row-text"><b>Spotify</b><span class="desc">在 Spotify 訂閱講道 Podcast</span></span><span class="arr">›</span></a>
                 </div>
-                <div class="info-row" onclick="openExternal('https://open.spotify.com/show/3C0KX3UdfIO0UgtGGhkHdx')">
-                    <span class="info-icon spotify-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1db954"/><g stroke="#fff" stroke-width="1.9" stroke-linecap="round" fill="none"><path d="M7.2 9.6c3.2-1 6.7-.7 9.6.9"/><path d="M7.6 12.6c2.7-.8 5.6-.5 8 .9"/><path d="M8 15.4c2.2-.6 4.5-.4 6.5.8"/></g></svg></span>
-                    <span class="info-label">在 Spotify 收聽</span>
-                    <span class="info-arrow">→</span>
+            </section>
+
+            <section class="block">
+                <div class="rows">
+        <a class="row" href="#" onclick="openSiteLink('facebook');return false"><span class="ic c1"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></span><span class="row-text"><b>Facebook</b><span class="desc">教會 Facebook 專頁</span></span><span class="arr">›</span></a>
+        <a class="row" href="#" onclick="openSiteLink('website');return false"><span class="ic c1"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" /></svg></span><span class="row-text"><b>CCAC 網站</b><span class="desc">ccalliance.com</span></span><span class="arr">›</span></a>
+        <a class="row" href="#" onclick="showToast('電子郵件訂閱功能開發中');return false"><span class="ic c1"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" />
+  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg></span><span class="row-text"><b>電子郵件訂閱</b><span class="desc">訂閱教會消息</span></span><span class="arr">›</span></a>
+        <a class="row" href="#" onclick="showPodcastModal();return false"><span class="ic c1"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+  <line x1="12" x2="12" y1="19" y2="22" /></svg></span><span class="row-text"><b>播客訂閱 (RSS)</b><span class="desc">以 RSS 訂閱講道 Podcast</span></span><span class="arr">›</span></a>
                 </div>
             </section>
 
@@ -477,9 +300,36 @@
                 <p>我們是一群多元、友善、快樂的基督徒，發現神是奇妙、無限良善的。</p>
                 <p>在學習信靠和跟隨耶穌基督的過程中，我們相信找到了永恆喜樂的秘訣。在學習彼此相愛和愛所有人的過程中，我們尋求與世界分享這份喜樂。</p>
             </section>
+
+            <section class="verse-block">
+                <div class="verse-cross"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h4a1 1 0 0 1 1 1v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4a1 1 0 0 1 1-1h4a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-4a1 1 0 0 1-1-1V4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4a1 1 0 0 1-1 1z" /></svg></div>
+                <p>「人對我說：我們往耶和華的殿去，我就歡喜。」</p>
+                <span>詩篇 122:1</span>
+            </section>
         </div>
 
     </main>
+
+    <!-- ============ 頁尾（桌面版） ============ -->
+    <footer class="site-footer">
+        <div class="foot-in">
+            <div>
+                <b>CCAC Granada Hills</b>
+                <p>Chinese Christian Assembly<br>15950 Chatsworth Street<br>Granada Hills, CA 91344</p>
+            </div>
+            <div>
+                <b>崇拜時間</b>
+                <p>粵語崇拜 上午 9:00<br>英語崇拜 9:00 / 10:45<br>國語崇拜 上午 10:45</p>
+            </div>
+            <div>
+                <b>快速連結</b>
+                <a href="#" onclick="switchPage('sermons');return false">講道重溫</a>
+                <a href="#" onclick="switchPage('events');return false">活動與聚會</a>
+                <a href="#" onclick="showModal('give');return false">奉獻支持</a>
+            </div>
+        </div>
+        <div class="foot-base">© 2026 CCAC Granada Hills · Chinese Christian Assembly</div>
+    </footer>
 
     <!-- ============ 底部導航（5 個按鈕） ============ -->
     <nav class="bottom-nav">
@@ -572,6 +422,10 @@
 </svg>
             <span>更多</span>
         </button>
+        <button class="give-nav-btn" onclick="showModal('give')"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+  <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" />
+  <path d="m18 15-2-2" />
+  <path d="m15 18-2-2" /></svg> 奉獻</button>
     </nav>
 
     <!-- ============ 模態框 ============ -->
