@@ -544,7 +544,7 @@ async function renderHomeAnnouncements() {
         const ann = transformAnnouncement(a);
         return `
             <div class="announcement-banner" onclick="switchPage('more')">
-                <span class="ann-icon">📢</span>
+                <span class="ann-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
                 <div class="ann-content">
                     <strong>${ann.title}</strong>
                     <span class="ann-time">${ann.time_label}</span>
@@ -553,6 +553,40 @@ async function renderHomeAnnouncements() {
             </div>
         `;
     }).join('');
+}
+
+
+// 首頁「最新講道」大卡（新版設計）：封面 + 標題 + 講員日期，點擊直接播放
+async function renderHomeLatest() {
+    const container = document.getElementById('homeLatest');
+    if (!container) return;
+
+    const [sermons, seriesList] = await Promise.all([
+        fetchAPI('/api/sermons?limit=1'),
+        fetchAPI('/api/series')
+    ]);
+    const published = (sermons || []).filter(s => s.published !== 0);
+    if (!published.length) { container.innerHTML = ''; return; }
+
+    const s = transformSermon(published[0]);
+    const series = (seriesList || []).find(x => x.id === s.series_id);
+    const cover = s.series_cover || (series ? seriesCover(series) : null) || s.thumbnail;
+
+    container.innerHTML = `
+        <div class="feature-card" onclick="switchPage('sermons');openSermonPlayer(${s.id}, 'list', ${s.series_id || 'null'})">
+            <div class="feature-cover">
+                ${cover
+                    ? `<img src="${cover}" alt="${s.series_title || s.title}" loading="lazy">`
+                    : `<div class="feature-cover-fallback" style="background:${seriesGradient(s.series_id)}"></div>`}
+                <span class="feature-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
+            </div>
+            <div class="feature-body">
+                ${s.series_title ? `<span class="feature-tag">${s.series_title}</span>` : ''}
+                <h3>${s.title}</h3>
+                <div class="feature-meta">${s.speaker} · ${s.date_short}</div>
+            </div>
+        </div>
+    `;
 }
 
 async function updateSermonDate() {
@@ -1491,7 +1525,7 @@ async function renderMoreAnnouncements() {
         const ann = transformAnnouncement(a);
         return `
             <div class="announcement-banner" onclick="showAnnouncementDetail(${ann.id})">
-                <span class="ann-icon">📢</span>
+                <span class="ann-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
                 <div class="ann-content">
                     <strong>${ann.title}</strong>
                     <span class="ann-time">${ann.time_label}</span>
@@ -1571,7 +1605,7 @@ function showModal(key) {
         const giveUrl = siteLinks.give_url || DEFAULT_SITE_LINKS.give_url;
         const giveDisplay = giveUrl.replace(/^https?:\/\//, '');
         body.innerHTML = `
-            <h3>❤️ 奉獻給 CCAC</h3>
+            <h3>奉獻給 CCAC</h3>
             <p class="subtitle">支持事工</p>
             <p style="margin-bottom:16px;">「各人要隨本心所酌定的，不要作難，不要勉強，因為捐得樂意的人是神所喜愛的。」— 哥林多後書 9:7</p>
             <div style="background:var(--bg);padding:14px;border-radius:10px;margin-bottom:10px;">
@@ -1583,7 +1617,7 @@ function showModal(key) {
         `;
     } else if (key === 'about') {
         body.innerHTML = `
-            <h3>ℹ️ 關於 CCAC</h3>
+            <h3>關於 CCAC</h3>
             <p>CCAC 是一個以三種語言敬拜的基督身體：國語、粤語和英語。</p>
             <p style="margin-top:12px;">我們是一群多元、友善、快樂的基督徒，發現神是奇妙、無限良善的。</p>
             <p style="margin-top:12px;">在學習信靠和跟隨耶穌基督的過程中，我們相信找到了永恆喜樂的秘訣。在學習彼此相愛和愛所有人的過程中，我們尋求與世界分享這份喜樂。</p>
@@ -1638,6 +1672,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCarousel();
     renderHomeEvents();
     renderHomeAnnouncements();
+    renderHomeLatest();
     renderSermons();
     renderMoreAnnouncements();
     renderEventsPage();
@@ -1651,6 +1686,7 @@ setInterval(() => {
     if (currentPage === 'home') {
         renderHomeEvents();
         renderHomeAnnouncements();
+        renderHomeLatest();
         updateSermonDate();
     } else if (currentPage === 'sermons') {
         if (sermonView === 'list') renderSermons();
@@ -1778,7 +1814,7 @@ async function renderSermons() {
     const summaryParts = [];
     if (publishedSeries.length) summaryParts.push(`共 ${publishedSeries.length} 個系列`);
     summaryParts.push(`${sermons.length} 篇講道`);
-    let html = `<div class="series-summary">📚 ${summaryParts.join(' · ')}</div>`;
+    let html = `<div class="series-summary">${summaryParts.join(' · ')}</div>`;
 
     // 只列「主標題 + 副標題 + 講道數」條目（不展開講道內容，點擊進入系列內頁）
     publishedSeries.forEach(series => {
@@ -1786,9 +1822,12 @@ async function renderSermons() {
         // 後端 /api/series 已回傳 sermon_count（已發布講道數），優先使用
         const count = typeof series.sermon_count === 'number' ? series.sermon_count : items.length;
         const sub = series.subtitle || (count ? '' : '尚未上傳');
+        const cover = seriesCover(series);
         html += `
             <div class="series-row" onclick="openSeriesDetail(${series.id})">
-                <div class="series-row-icon" style="background:${seriesGradient(series.id)}">📚</div>
+                ${cover
+                    ? `<img class="series-row-cover" src="${cover}" alt="${series.title}" loading="lazy">`
+                    : `<div class="series-row-icon" style="background:${seriesGradient(series.id)}">${(series.title || '講').slice(0, 1)}</div>`}
                 <div class="series-row-text">
                     <h3 class="sr-main">${series.title}</h3>
                     ${sub ? `<p class="sr-sub">${sub}</p>` : ''}
@@ -1801,7 +1840,7 @@ async function renderSermons() {
     if (standalone.length) {
         html += `
             <div class="series-row" onclick="openStandaloneDetail()">
-                <div class="series-row-icon" style="background:${seriesGradient(null)}">🎤</div>
+                <div class="series-row-icon" style="background:${seriesGradient(null)}">單</div>
                 <div class="series-row-text">
                     <h3 class="sr-main">單次講道</h3>
                 </div>
