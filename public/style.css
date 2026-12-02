@@ -53,7 +53,7 @@ a{-webkit-tap-highlight-color:transparent}
 /* ── 頁面大標題（原型 phead） ───────────────── */
 .phead{padding:20px 2px 2px}
 .phead h1{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;color:var(--ink)}
-.phead h1::before{content:"";display:inline-block;width:22px;height:4px;border-radius:2px;
+.sec-head h2::before{content:"";display:inline-block;width:22px;height:4px;border-radius:2px;
   background:linear-gradient(90deg,var(--brand),var(--accent));vertical-align:middle;margin-right:10px}
 .phead p{font-size:15px;color:var(--text-muted);margin-top:5px}
 /* 舊 page-header（保留予模態/內頁相容） */
@@ -168,6 +168,11 @@ a{-webkit-tap-highlight-color:transparent}
 @media (max-width:899px){
   .series-grid .series-card:nth-child(n+5){display:none}
 }
+.sub-d{display:none}
+.home-recent{display:none}
+.search-pill{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:12px 18px;color:var(--text-muted);max-width:520px;margin-top:14px}
+.search-pill input{border:none;outline:none;background:none;flex:1;font-size:15.5px;color:var(--ink);font-family:inherit}
 .loading-text,.empty-hint{text-align:center;color:var(--text-light);font-size:14.5px;padding:34px 10px}
 
 /* ── 最近講道行 ───────────────────────────── */
@@ -383,16 +388,20 @@ a{-webkit-tap-highlight-color:transparent}
   .app-container{max-width:none}
   .main-content{padding:0;overflow:visible}
   .page{max-width:1120px;margin:0 auto;padding:0 24px 44px;width:100%}
-  .app-header{order:0;padding:14px 24px;background:rgba(255,255,255,.97)}
-  .header-top{max-width:1120px;margin:0 auto}
-  .bottom-nav{order:1;justify-content:flex-start;gap:6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    padding:8px max(24px,calc((100% - 1120px)/2));background:rgba(255,255,255,.97)}
+  .app-container{position:relative}
+  .app-header{order:0;height:74px;display:flex;align-items:center;padding:0 max(24px,calc((100% - 1120px)/2));
+    background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:40}
+  .header-top{max-width:none;margin:0;width:100%}
+  .logo-name{font-family:"Noto Serif TC",serif;font-weight:900}
+  .bottom-nav{position:absolute;top:0;left:0;right:0;height:74px;z-index:41;background:transparent;border:none;
+    justify-content:flex-end;align-items:center;gap:4px;padding:0 max(24px,calc((100% - 1120px)/2));pointer-events:none}
+  .bottom-nav>*{pointer-events:auto}
   .main-content{order:2}
   .site-footer{order:3}
-  .nav-item{flex:none;flex-direction:row;gap:8px;font-size:15.5px;padding:9px 20px;border-radius:999px}
-  .nav-item svg{width:20px;height:20px}
+  .nav-item{flex:none;flex-direction:row;gap:8px;font-size:15.5px;padding:9px 18px;border-radius:999px}
+  .nav-item svg{display:none}
   .nav-item.active{background:var(--chip1)}
-  .give-nav-btn{display:inline-flex;align-items:center;gap:7px;margin-left:auto;background:linear-gradient(120deg,#f59e0b,#fbbf24);
+  .give-nav-btn{display:inline-flex;align-items:center;gap:7px;margin-left:10px;background:linear-gradient(120deg,#f59e0b,#fbbf24);
     color:#231303;font-weight:700;font-size:15px;border:none;padding:10px 20px;border-radius:999px;cursor:pointer;
     box-shadow:0 8px 18px rgba(245,158,11,.35)}
   .logo-mark{width:42px;height:42px;border-radius:13px}
@@ -406,13 +415,28 @@ a{-webkit-tap-highlight-color:transparent}
   .phead{padding-top:28px}
   .phead h1{font-size:36px}
   .sec-head h2{font-size:24px}
-  /* 最新講道：左右兩欄 */
+  /* 最新講道：左精選卡 + 右列表面板（原型 .latest） */
+  .latest-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
+  .latest-wrap .feature-card{display:block}
+  .latest-wrap .feature-cover img,.latest-wrap .feature-cover-fallback{height:300px;min-height:0}
+  .home-recent{display:block;background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+  .home-recent .recent-row{background:none;box-shadow:none;border-radius:0;padding:15px 18px}
+  .home-recent .recent-row + .recent-row{border-top:1px solid var(--line)}
+  .home-recent .recent-row img,.home-recent .recent-thumb-fallback{width:64px;height:64px;border-radius:15px}
   .feature-card{display:grid;grid-template-columns:1.12fr 1fr}
   .feature-cover img,.feature-cover-fallback{height:100%;min-height:310px}
   .feature-body{padding:28px;display:flex;flex-direction:column;justify-content:center}
   .feature-body h3{font-size:23px}
-  /* 系列格：四欄 */
+  /* 系列格：四欄 + 標題疊圖（原型 series-card） */
   .series-grid{grid-template-columns:repeat(4,1fr);gap:16px}
+  .series-card{position:relative}
+  .sc-label{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:40px 15px 13px;
+    background:linear-gradient(180deg,transparent,rgba(13,6,28,.86))}
+  .sc-label b{color:#fff;font-size:16px}
+  .sc-label span{color:rgba(255,255,255,.88)}
+  .page-header h2{font-size:34px}
+  #sermonSeriesView .page-subtitle{display:none}
+  #sermonSeriesView .page-subtitle.sub-d{display:block}
   .series-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;overflow:visible;padding:2px}
   .series-rail .series-card{flex:none}
   /* 最近講道：兩欄 */
@@ -428,8 +452,10 @@ a{-webkit-tap-highlight-color:transparent}
   .bible-book-grid{grid-template-columns:repeat(6,1fr)}
   .bible-chapter-grid{grid-template-columns:repeat(10,1fr)}
   .bible-verses{max-width:820px}
-  /* 活動：三欄 */
+  /* 活動：三欄；恆常聚會兩欄並排 */
   .events-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  #page-events .rows{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  #page-events .row{height:100%}
   .event-card{margin-top:0}
   .event-photos-carousel{height:330px}
   /* 更多：三組連結並排 */
@@ -438,6 +464,10 @@ a{-webkit-tap-highlight-color:transparent}
   #page-more>section.block:nth-of-type(2),
   #page-more>section.block:nth-of-type(3),
   #page-more>section.block:nth-of-type(4){grid-column:auto}
+  /* 更多：每組連結收成一個白色面板（原型） */
+  #page-more .rows{background:var(--card);border-radius:20px;box-shadow:var(--shadow-sm);overflow:hidden}
+  #page-more .row{background:none;box-shadow:none;border-radius:0;margin:0}
+  #page-more .row + .row{border-top:1px solid var(--line)}
   /* 奉獻圖標：桌面版用金色（紅色只限手機，Matt 指定） */
   .row .ic.red{background:var(--chip2);color:#b97e0e}
   /* 頁尾 */
