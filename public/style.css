@@ -75,13 +75,16 @@ a{-webkit-tap-highlight-color:transparent}
 .hero-carousel{position:relative;border-radius:24px;overflow:hidden;height:340px;margin-top:12px;
   box-shadow:var(--shadow);background:#241543}
 .carousel-slides{position:absolute;inset:0}
-.carousel-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .8s}
-.carousel-slide.active{opacity:1}
+.carousel-slide{position:absolute;inset:0}
+.carousel-slide img{width:100%;height:100%;object-fit:cover;display:block}
 .carousel-slide::after{content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(20,8,46,.06) 40%,rgba(20,8,46,.78))}
 .carousel-dots{position:absolute;top:14px;right:16px;display:flex;gap:6px;z-index:6}
-.carousel-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}
-.carousel-dot.active{background:#fff}
+.carousel-dot{width:8px;height:8px;border-radius:99px;border:none;background:rgba(255,255,255,.55);cursor:pointer;padding:0;transition:all .2s}
+.carousel-dot.active{background:#fff;width:20px}
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:38px;height:38px;border-radius:50%;
+  border:none;background:rgba(20,10,40,.45);color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.carousel-arrow.prev{left:10px}.carousel-arrow.next{right:10px}
 .hero-overlay{position:absolute;left:22px;right:22px;bottom:20px;z-index:5;color:#fff}
 .hero-eyebrow{font-size:16.5px;font-weight:700;letter-spacing:.14em;color:#ffd98a}
 .hero-title{font-family:"Noto Serif TC",serif;font-size:34px;font-weight:900;line-height:1.25;margin-top:7px;
