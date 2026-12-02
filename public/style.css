@@ -1,2160 +1,380 @@
-/* ========================================
-   系列講道樣式（v3.1 新增）
-   ======================================== */
-.btn-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--primary);
-    font-size: 14px;
-    font-weight: 600;
-    padding: 10px 4px;
-    cursor: pointer;
-}
-.btn-back svg { width: 18px; height: 18px; }
-
-.series-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin-top: 16px;
-}
-.series-card {
-    background: var(--card-bg, #fff);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-    cursor: pointer;
-    transition: transform 0.2s;
-}
-.series-card:active { transform: scale(0.97); }
-.series-cover {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.series-cover img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-.series-cover-icon {
-    position: relative;
-    font-size: 40px;
-    opacity: 0.9;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
-}
-.series-card-info { padding: 10px 12px 12px; }
-.series-card-info h4 {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-primary, #222);
-    margin-bottom: 4px;
-    line-height: 1.35;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-.series-card-info p { font-size: 12px; color: var(--text-light, #888); }
-.series-section-title { margin-top: 24px; }
-.series-section-title h3 { font-size: 16px; font-weight: 700; color: var(--text-primary, #222); }
-
-.series-hero {
-    position: relative;
-    border-radius: 16px;
-    overflow: hidden;
-    aspect-ratio: 16 / 9;
-    display: flex;
-    align-items: flex-end;
-}
-.series-hero img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-.series-hero-overlay {
-    position: relative;
-    width: 100%;
-    padding: 16px;
-    background: linear-gradient(transparent, rgba(0,0,0,0.75));
-}
-.series-hero-overlay h2 { color: #fff; font-size: 20px; font-weight: 800; }
-.series-hero-overlay p { color: rgba(255,255,255,0.85); font-size: 12px; margin-top: 4px; }
-.series-desc {
-    margin-top: 12px;
-    font-size: 13px;
-    color: var(--text-secondary, #555);
-    line-height: 1.6;
-}
-
-/* ========================================
-   CCAC App - 完整樣式
-   ======================================== */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-}
-
-:root {
-    --purple-primary: #4a2e80;
-    --purple-light: #f3f0f8;
-    --pink-bg: #fff0f5;
-    --pink-accent: #c2185b;
-    --text-dark: #1f1f1f;
-    --text-muted: #8e8e93;
-    --border-radius-card: 16px;
-    --border-color: #f0f0f5;
-    --bg-main: #f8f8fc;
-
-    --primary: var(--purple-primary);
-    --primary-dark: #3a2370;
-    --primary-light: #6d55a8;
-    --bg: var(--bg-main);
-    --card: #FFFFFF;
-    --text: var(--text-dark);
-    --text-light: #9B9BAD;
-    --border: var(--border-color);
-    --shadow: 0 2px 6px rgba(0, 0, 0, .02);
-    --shadow-lg: 0 4px 16px rgba(0, 0, 0, .08);
-    --radius: var(--border-radius-card);
-    --radius-sm: 10px;
-    --safe-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-html, body {
-    height: 100%;
-    width: 100%;
-    overflow: hidden;
-}
-
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
-    background: var(--bg-main);
-    color: var(--text-dark);
-    -webkit-font-smoothing: antialiased;
-}
-
-/* ========================================
-   應用容器
-   ======================================== */
-
-.app-container {
-    width: 100%;
-    height: 100vh;
-    max-width: 430px;
-    margin: 0 auto;
-    background: var(--bg);
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    overflow: hidden;
-}
-
-/* ========================================
-   頂部導航
-   ======================================== */
-
-.app-header {
-    background: #ffffff;
-    padding: 12px 16px 8px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    width: 100%;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, .03);
-}
-
-.header-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.header-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.brand-title {
-    font-size: 1.3rem;
-    font-weight: 800;
-    color: var(--purple-primary);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--purple-primary);
-}
-
-.logo svg {
-    width: 24px;
-    height: 24px;
-    color: var(--primary);
-}
-
-/* ========================================
-   主內容區域
-   ======================================== */
-
-.main-content {
-    flex: 1;
-    overflow-y: auto;
-    padding: 8px 16px calc(80px + var(--safe-bottom));
-    scroll-behavior: smooth;
-    background: var(--bg);
-    width: 100%;
-}
-
-.main-content::-webkit-scrollbar {
-    display: none;
-}
-
-/* ========================================
-   頁面
-   ======================================== */
-
-.page {
-    display: none;
-    animation: fadeIn .3s ease;
-    width: 100%;
-}
-
-.page.active {
-    display: block;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.page-header {
-    margin-bottom: 16px;
-}
-
-.page-header h2 {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text);
-}
-
-.page-subtitle {
-    font-size: 13px;
-    color: var(--text-muted);
-    margin-top: 2px;
-}
-
-/* ===== Full-width pages (all pages) ===== */
-#page-home,
-#page-sermons,
-#page-bible,
-#page-events,
-#page-more {
-    margin-left: -16px;
-    margin-right: -16px;
-    width: calc(100% + 32px);
-}
-
-#page-home .page-header,
-#page-sermons .page-header,
-#page-bible .page-header,
-#page-events .page-header,
-#page-more .page-header {
-    padding-left: 16px;
-    padding-right: 16px;
-}
-
-/* ===== Small left/right padding for all pages ===== */
-#page-home > section:not(.sermon-outline-card):not(.newsletter-card):not(.give-card),
-#page-home > div:not(.page-header),
-#page-events > section,
-#page-events > div:not(.page-header),
-#page-more > section:not(.info-card),
-#page-more > div:not(.page-header) {
-    padding-left: 12px;
-    padding-right: 12px;
-}
-
-/* ===== 聖經 page mobile padding ===== */
-#page-bible .bible-content {
-    padding-left: 12px;
-    padding-right: 12px;
-}
-
-/* ========================================
-   首頁輪播
-   ======================================== */
-
-.hero-carousel {
-    position: relative;
-    height: 180px;
-    border-radius: 0 0 var(--border-radius-card) var(--border-radius-card);
-    overflow: hidden;
-    margin-bottom: 16px;
-    background: var(--bg-main);
-    width: 100%;
-}
-
-.hero-carousel .carousel-slides {
-    display: flex;
-    width: 100%;
-    height: 100%;
-}
-
-.hero-carousel .carousel-slide {
-    min-width: 100%;
-    height: 100%;
-    background-size: cover;
-    background-position: center;
-    background-color: var(--bg);
-}
-
-.hero-carousel .carousel-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.hero-carousel .carousel-dots {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 6px;
-    z-index: 5;
-}
-
-.hero-carousel .carousel-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .5);
-    cursor: pointer;
-    transition: all .2s;
-    border: none;
-    padding: 0;
-}
-
-.hero-carousel .carousel-dot.active {
-    background: white;
-    width: 20px;
-    border-radius: 4px;
-}
-
-.hero-carousel .carousel-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(0, 0, 0, .3);
-    color: white;
-    border: none;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    transition: background .2s;
-}
-
-.hero-carousel .carousel-arrow:hover {
-    background: rgba(0, 0, 0, .5);
-}
-
-.hero-carousel .carousel-arrow.prev {
-    left: 8px;
-}
-
-.hero-carousel .carousel-arrow.next {
-    right: 8px;
-}
-
-/* ========================================
-   活動照片輪播
-   ======================================== */
-
-.event-photos-carousel {
-    position: relative;
-    height: 160px;
-    border-radius: var(--radius);
-    overflow: hidden;
-    margin-bottom: 16px;
-    background: var(--bg);
-    width: 100%;
-}
-
-.event-photos-carousel .carousel-slides {
-    display: flex;
-    width: 100%;
-    height: 100%;
-}
-
-.event-photos-carousel .carousel-slide {
-    min-width: 100%;
-    height: 100%;
-    position: relative;
-    cursor: pointer;
-}
-
-.event-photos-carousel .carousel-slide:hover {
-    opacity: 0.95;
-}
-
-.event-photos-carousel .carousel-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.event-photos-carousel .photo-caption {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 8px 12px;
-    background: linear-gradient(transparent, rgba(0,0,0,0.6));
-    color: white;
-    font-size: 12px;
-    font-weight: 500;
-    text-align: center;
-}
-
-.event-photos-carousel .carousel-dots {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 6px;
-    z-index: 5;
-}
-
-.event-photos-carousel .carousel-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .5);
-    cursor: pointer;
-    transition: all .2s;
-    border: none;
-    padding: 0;
-}
-
-.event-photos-carousel .carousel-dot.active {
-    background: white;
-    width: 20px;
-    border-radius: 4px;
-}
-
-/* ========================================
-   卡片
-   ======================================== */
-
-/* ========================================
-   首頁卡片（feed 風格）
-   ======================================== */
-
-.card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-}
-
-.card-icon {
-    font-size: 1.4rem;
-    flex-shrink: 0;
-}
-
-.card-date {
-    font-size: 12px;
-    color: var(--text-muted);
-    font-weight: 500;
-    flex-shrink: 0;
-}
-
-.card-arrow {
-    font-size: 1.2rem;
-    color: var(--text-muted);
-    flex-shrink: 0;
-}
-
-/* 講道大綱卡片 */
-.sermon-outline-card {
-    background: #ffffff;
-    border-radius: var(--border-radius-card);
-    padding: 16px;
-    margin-bottom: 12px;
-    margin-left: 12px;
-    margin-right: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .02);
-    border: 1px solid var(--border-color);
-    cursor: pointer;
-    transition: all .2s;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    width: calc(100% - 24px);
-    box-sizing: border-box;
-}
-
-.sermon-outline-card:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
-    transform: translateY(-2px);
-}
-
-.sermon-outline-card .card-header {
-    flex: 1;
-}
-
-.sermon-outline-card .card-header h3 {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--text-dark);
-}
-
-.sermon-outline-card .card-hint {
-    font-size: 12px;
-    color: var(--text-muted);
-    width: 100%;
-    margin-top: 4px;
-}
-
-.sermon-outline-card .card-arrow {
-    margin-left: 8px;
-}
-
-/* 週報卡片 */
-.newsletter-card {
-    background: #ffffff;
-    border-radius: var(--border-radius-card);
-    padding: 16px;
-    margin-bottom: 10px;
-    margin-left: 12px;
-    margin-right: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .02);
-    border: 1px solid var(--border-color);
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    transition: all .2s;
-    width: calc(100% - 24px);
-    box-sizing: border-box;
-}
-
-.newsletter-card:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
-    transform: translateY(-2px);
-}
-
-.newsletter-card .card-header {
-    flex: 1;
-}
-
-.newsletter-card .card-header h3 {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--text-dark);
-}
-
-/* 奉獻卡片（Pink 變體） */
-.give-card {
-    background-color: var(--pink-bg);
-    border-radius: var(--border-radius-card);
-    padding: 16px;
-    margin-bottom: 16px;
-    margin-left: 12px;
-    margin-right: 12px;
-    border: 1px solid #fce4ec;
-    cursor: pointer;
-    transition: all .2s;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    width: calc(100% - 24px);
-    box-sizing: border-box;
-}
-
-.give-card:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
-    transform: translateY(-2px);
-}
-
-.give-card .card-header {
-    flex: 1;
-}
-
-.give-card .card-header h3 {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--pink-accent);
-}
-
-.give-card .card-sub {
-    font-size: 12px;
-    color: var(--pink-accent);
-    width: 100%;
-    margin-top: 2px;
-}
-
-.give-card .card-arrow {
-    color: var(--pink-accent);
-}
-
-/* ========================================
-   公告區域
-   ======================================== */
-
-.announcements-section {
-    margin-bottom: 20px;
-    width: 100%;
-}
-
-.section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 8px;
-    margin-bottom: 4px;
-    width: 100%;
-}
-
-.section-header h3 {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--text-dark);
-}
-
-.section-header a {
-    font-size: 0.9rem;
-    color: var(--purple-primary);
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.section-header a:hover {
-    text-decoration: underline;
-}
-
-.announcement-banner {
-    background: var(--card);
-    border-radius: var(--radius-sm);
-    padding: 12px 14px;
-    margin-bottom: 8px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    transition: all .2s;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.announcement-banner:hover {
-    box-shadow: var(--shadow-lg);
-    transform: translateX(4px);
-    border-color: var(--primary-light);
-}
-
-.announcement-banner .ann-icon {
-    font-size: 18px;
-    flex-shrink: 0;
-}
-
-.announcement-banner .ann-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-}
-
-.announcement-banner .ann-content strong {
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.announcement-banner .ann-content .ann-time {
-    font-size: 10px;
-    color: var(--text-light);
-}
-
-.announcement-banner .ann-arrow {
-    color: var(--text-light);
-    flex-shrink: 0;
-}
-
-/* ========================================
-   活動區域（首頁）
-   ======================================== */
-
-.events-section {
-    margin-bottom: 20px;
-    width: 100%;
-}
-
-.event-item {
-    background: var(--card);
-    border-radius: var(--radius-sm);
-    padding: 12px 14px;
-    margin-bottom: 8px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    transition: all .2s;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.event-item:hover {
-    box-shadow: var(--shadow-lg);
-    transform: translateX(4px);
-    border-color: var(--primary-light);
-}
-
-.event-item .event-date-mini {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--primary);
-    min-width: 44px;
-}
-
-.event-item .event-info-mini {
-    flex: 1;
-}
-
-.event-item .event-info-mini h4 {
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.event-item .event-info-mini p {
-    font-size: 11px;
-    color: var(--text-muted);
-}
-
-/* ========================================
-   快速連結
-   ======================================== */
-
-.quick-links {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 4px;
-    width: 100%;
-}
-
-.quick-link {
-    background: var(--card);
-    border-radius: var(--radius-sm);
-    padding: 14px 12px;
-    text-align: center;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-    cursor: pointer;
-    transition: all .2s;
-}
-
-.quick-link:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--primary-light);
-}
-
-.quick-link svg {
-    width: 24px;
-    height: 24px;
-    color: var(--primary);
-    margin-bottom: 4px;
-}
-
-.quick-link span {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text);
-    display: block;
-}
-
-/* ========================================
-   講道列表
-   ======================================== */
-
-.sermon-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 0;
-    width: 100%;
-}
-
-.sermon-item {
-    background: var(--card);
-    border-radius: var(--radius-sm);
-    padding: 14px 16px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-    cursor: pointer;
-    transition: all .2s;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.sermon-item:hover {
-    box-shadow: var(--shadow-lg);
-    transform: translateX(4px);
-    border-color: var(--primary-light);
-}
-
-.sermon-item .sermon-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: #F0E6FF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    color: var(--primary);
-    overflow: hidden;
-}
-
-.sermon-item .sermon-icon img {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    object-fit: cover;
-}
-
-.sermon-item .sermon-icon svg {
-    width: 20px;
-    height: 20px;
-}
-
-.sermon-item .sermon-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.sermon-item .sermon-info h4 {
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 2px;
-    line-height: 1.3;
-}
-
-.sermon-item .sermon-info .meta {
-    font-size: 11px;
-    color: var(--text-muted);
-}
-
-.sermon-item .sermon-info .meta .speaker {
-    color: var(--primary);
-    font-weight: 600;
-}
-
-.sermon-item .sermon-arrow {
-    color: var(--text-light);
-    flex-shrink: 0;
-}
-
-/* ========================================
-   活動列表（活動頁面）
-   ======================================== */
-
-.events-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 0;
-    width: 100%;
-}
-
-.event-card {
-    background: var(--card);
-    border-radius: var(--radius-sm);
-    padding: 14px 16px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    cursor: pointer;
-    transition: all .2s;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.event-card:hover {
-    box-shadow: var(--shadow-lg);
-    transform: translateX(4px);
-    border-color: var(--primary-light);
-}
-
-.event-card.past-event {
-    opacity: 0.7;
-}
-
-.event-card .event-date-large {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-width: 52px;
-    padding: 8px 4px;
-    background: var(--bg);
-    border-radius: 8px;
-    flex-shrink: 0;
-}
-
-.event-card .event-date-large .event-month {
-    font-size: 10px;
-    color: var(--text-muted);
-    font-weight: 600;
-}
-
-.event-card .event-date-large .event-day {
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--primary);
-    line-height: 1.2;
-}
-
-.event-card .event-date-large .event-weekday {
-    font-size: 9px;
-    color: var(--text-light);
-}
-
-.event-card .event-details {
-    flex: 1;
-    min-width: 0;
-}
-
-.event-card .event-details h4 {
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 2px;
-}
-
-.event-card .event-details .event-time,
-.event-card .event-details .event-location {
-    font-size: 11px;
-    color: var(--text-muted);
-}
-
-.event-card .event-details .event-desc {
-    font-size: 12px;
-    color: var(--text-light);
-    margin-top: 4px;
-}
-
-.event-card .event-badge {
-    display: inline-block;
-    padding: 2px 10px;
-    border-radius: 100px;
-    font-size: 9px;
-    font-weight: 700;
-    margin-top: 4px;
-}
-
-.event-card .event-badge.upcoming {
-    background: #D1FAE5;
-    color: #065F46;
-}
-
-.event-card .event-badge.past {
-    background: #FEE2E2;
-    color: #991B1B;
-}
-
-.event-card .event-arrow {
-    color: var(--text-light);
-    flex-shrink: 0;
-}
-
-/* ========================================
-   聖經文檔列表
-   ======================================== */
-
-.bible-content {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 100%;
-}
-
-.bible-doc-item {
-    background: var(--card);
-    border-radius: var(--radius-sm);
-    padding: 14px 16px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    transition: all .2s;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.bible-doc-item:hover {
-    box-shadow: var(--shadow-lg);
-    transform: translateX(4px);
-    border-color: var(--primary-light);
-}
-
-.bible-doc-item .bible-doc-icon {
-    font-size: 28px;
-    flex-shrink: 0;
-}
-
-.bible-doc-item .bible-doc-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.bible-doc-item .bible-doc-info h4 {
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.bible-doc-item .bible-doc-info .bible-doc-meta {
-    font-size: 11px;
-    color: var(--text-muted);
-}
-
-.bible-doc-item .bible-doc-info .bible-doc-desc {
-    font-size: 12px;
-    color: var(--text-light);
-    margin-top: 2px;
-}
-
-.bible-doc-item .bible-doc-arrow {
-    font-size: 20px;
-    color: var(--primary);
-    flex-shrink: 0;
-}
-
-/* ---- 聖經閱讀器 ---- */
-
-.bible-version-pills {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 14px;
-    flex-wrap: wrap;
-}
-
-.bible-pill {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-muted);
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-.bible-pill.active {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-}
-
-.bible-version-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 14px;
-}
-
-.bible-version-badge {
-    background: var(--primary);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 6px 14px;
-    border-radius: 999px;
-}
-
-.bible-version-note {
-    font-size: 11px;
-    color: var(--text-muted);
-}
-
-.bible-section-title {
-    font-size: 15px;
-    font-weight: 700;
-    margin: 18px 0 10px;
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-}
-
-.bible-section-title small {
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--text-muted);
-}
-
-.bible-book-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-    gap: 8px;
-}
-
-.bible-book-btn {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 10px 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    cursor: pointer;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-}
-
-.bible-book-btn:hover,
-.bible-book-btn:active {
-    transform: translateY(-2px);
-    border-color: var(--primary-light);
-}
-
-.bible-book-name {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text);
-}
-
-.bible-book-meta {
-    font-size: 10px;
-    color: var(--text-muted);
-}
-
-.bible-back-btn {
-    background: none;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 12px;
-    color: var(--primary);
-    cursor: pointer;
-    margin-bottom: 12px;
-}
-
-.bible-back-btn:hover {
-    border-color: var(--primary-light);
-}
-
-.bible-reader-title {
-    font-size: 20px;
-    font-weight: 700;
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-}
-
-.bible-reader-title small {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-muted);
-}
-
-.bible-reader-sub {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin: 4px 0 14px;
-}
-
-.bible-chapter-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
-    gap: 8px;
-}
-
-.bible-chapter-btn {
-    aspect-ratio: 1;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--card);
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text);
-    cursor: pointer;
-    transition: transform 0.15s ease, background 0.15s ease;
-}
-
-.bible-chapter-btn:hover,
-.bible-chapter-btn:active {
-    transform: translateY(-2px);
-    background: rgba(124, 58, 237, 0.08);
-    border-color: var(--primary-light);
-}
-
-.bible-verses {
-    line-height: 2;
-    font-size: 15px; /* 預設經文字體（可由 A－ / A＋ 按鈕調整） */
-}
-
-.bible-verse {
-    font-size: inherit;
-    margin-bottom: 6px;
-    text-align: justify;
-}
-
-.bible-font-bar {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    margin: 4px 0 12px;
-}
-
-.bible-font-btn {
-    min-width: 36px;
-    height: 30px;
-    padding: 0 10px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--card);
-    color: var(--text);
-    font-size: 12px;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.bible-font-btn:hover,
-.bible-font-btn:active {
-    background: rgba(124, 58, 237, 0.08);
-    border-color: var(--primary-light);
-}
-
-.bible-font-btn-lg {
-    font-size: 15px;
-}
-
-.bible-font-size-label {
-    min-width: 36px;
-    text-align: center;
-    font-size: 11px;
-    color: var(--text-muted);
-}
-
-/* ---- 粵語語音朗讀（Web Speech API） ---- */
-
-.bible-audio-bar {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 4px 0 12px;
-}
-
-.bible-audio-btn {
-    min-width: 42px;
-    height: 34px;
-    padding: 0 14px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--card);
-    color: var(--primary);
-    font-size: 13px;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.bible-audio-btn:hover,
-.bible-audio-btn:active {
-    background: rgba(124, 58, 237, 0.08);
-    border-color: var(--primary-light);
-}
-
-.bible-audio-state {
-    font-size: 11px;
-    color: var(--primary);
-    font-weight: 600;
-}
-
-.bible-audio-voice {
-    flex: 1 1 180px;
-    min-width: 0;
-    max-width: 100%;
-    height: 34px;
-    padding: 0 10px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--card);
-    color: var(--primary);
-    font-size: 12px;
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.bible-audio-voice:hover,
-.bible-audio-voice:focus {
-    border-color: var(--primary-light);
-}
-
-.bible-audio-hint {
-    font-size: 10px;
-    color: var(--text-light);
-}
-
-.bible-verse.reading {
-    background: rgba(124, 58, 237, 0.12);
-    border-radius: 6px;
-    padding: 2px 6px;
-    margin: 0 -6px;
-}
-
-.bible-verse {
-    cursor: pointer;
-}
-
-.bible-verse-num {
-    color: var(--primary);
-    font-weight: 700;
-    font-size: 0.72em;
-    margin-right: 6px;
-}
-
-.bible-chapter-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-top: 22px;
-}
-
-.bible-nav-btn {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 9px 16px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--primary);
-    cursor: pointer;
-    max-width: 48%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.bible-nav-btn:hover {
-    border-color: var(--primary-light);
-}
-
-/* ========================================
-   更多頁面
-   ======================================== */
-
-.info-card {
-    background: var(--card);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-    overflow: hidden;
-    margin-bottom: 16px;
-    width: 100%;
-}
-
-.info-header {
-    display: flex;
-    align-items: center;
-    padding: 14px 16px;
-    border-bottom: 1px solid var(--border);
-    background: var(--bg);
-}
-
-.info-header .info-icon {
-    font-size: 16px;
-    margin-right: 10px;
-}
-
-.info-header .info-label {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-}
-
-.info-row {
-    display: flex;
-    align-items: center;
-    padding: 14px 16px;
-    border-bottom: 1px solid var(--border);
-    cursor: pointer;
-    transition: background .2s;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.info-row:last-child {
-    border-bottom: none;
-}
-
-.info-row:hover {
-    background: var(--bg);
-}
-
-.info-icon {
-    font-size: 16px;
-    margin-right: 12px;
-    flex-shrink: 0;
-}
-
-.info-label {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text);
-    flex: 1;
-}
-
-.info-arrow {
-    color: var(--text-light);
-    font-size: 14px;
-}
-
-.about-text {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 16px 18px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-    margin-bottom: 16px;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.about-text p {
-    font-size: 13px;
-    line-height: 1.8;
-    color: var(--text-muted);
-    margin-bottom: 10px;
-}
-
-.about-text p:last-child {
-    margin-bottom: 0;
-}
-
-/* ========================================
-   底部導航（5 個按鈕）
-   ======================================== */
-
-.bottom-nav {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--card);
-    border-top: 1px solid var(--border);
-    display: flex;
-    padding: 6px 0 calc(14px + var(--safe-bottom));
-    z-index: 100;
-    flex-shrink: 0;
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-}
-
-.nav-item {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--text-muted);
-    font-size: 0.75rem;
-    font-weight: 500;
-    transition: color .2s;
-    padding: 4px 0;
-    position: relative;
-    font-family: inherit;
-}
-
-.nav-item.active {
-    color: var(--purple-primary);
-    font-weight: 700;
-}
-
-.nav-item.active::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 24px;
-    height: 3px;
-    border-radius: 0 0 2px 2px;
-    background: var(--purple-primary);
-}
-
-.nav-item svg {
-    width: 20px;
-    height: 20px;
-}
-
-.nav-item span {
-    font-size: 10px;
-    font-weight: 600;
-}
-
-/* ========================================
-   模態框
-   ======================================== */
-
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, .5);
-    z-index: 200;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-}
-
-.modal-overlay.show {
-    display: flex;
-}
-
-.modal {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 24px;
-    max-width: 400px;
-    width: 100%;
-    max-height: 80vh;
-    overflow-y: auto;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
-    animation: fadeIn .3s ease;
-}
-
-.modal h3 {
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 6px;
-    color: var(--text);
-}
-
-.modal .subtitle {
-    font-size: 13px;
-    color: var(--text-muted);
-    margin-bottom: 14px;
-}
-
-.modal p {
-    font-size: 13px;
-    line-height: 1.7;
-    color: var(--text-muted);
-}
-
-.modal-close {
-    display: block;
-    width: 100%;
-    padding: 10px;
-    margin-top: 16px;
-    background: var(--primary);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.modal-close:hover {
-    background: var(--primary-dark);
-}
-
-/* 次要按鈕（例如奉獻彈窗的「關閉」） */
-.modal-close.secondary {
-    background: var(--border-color);
-    color: var(--text-dark);
-}
-
-.modal-close.secondary:hover {
-    background: #e5e5ec;
-}
-
-/* ========================================
-   Toast
-   ======================================== */
-
-.toast {
-    position: fixed;
-    bottom: calc(80px + var(--safe-bottom));
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--text);
-    color: white;
-    padding: 10px 20px;
-    border-radius: 100px;
-    font-size: 13px;
-    font-weight: 600;
-    opacity: 0;
-    transition: all .3s;
-    z-index: 300;
-    pointer-events: none;
-    white-space: nowrap;
-    max-width: 90%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, .15);
-}
-
-.toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-}
-
-/* ========================================
-   桌面版適配
-   ======================================== */
-
-@media (min-width: 768px) {
-    .app-container {
-        max-width: 480px;
-        border-radius: 0;
-        box-shadow: 0 20px 80px rgba(0, 0, 0, .1);
-        height: 100vh;
-    }
-
-    .bottom-nav {
-        max-width: 480px;
-        left: 0;
-        right: 0;
-        width: 100%;
-    }
-
-    body {
-        background: #e8e4e0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 100vh;
-        margin: 0;
-        padding: 0;
-    }
-}
-
-@media (max-width: 767px) {
-    .bottom-nav {
-        max-width: 100%;
-        left: 0;
-        right: 0;
-    }
-}
-
-/* ========================================
-   強制淺色模式
-   ======================================== */
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg: #f8f8fc;
-        --card: #FFFFFF;
-        --text: #1f1f1f;
-        --text-muted: #8e8e93;
-        --text-light: #9B9BAD;
-        --border: #f0f0f5;
-        --shadow: 0 2px 6px rgba(0, 0, 0, .02);
-        --shadow-lg: 0 4px 16px rgba(0, 0, 0, .08);
-    }
-
-    .app-container,
-    .main-content,
-    .page,
-    .modal,
-    .toast,
-    .bottom-nav,
-    .app-header,
-    .info-card,
-    .about-text,
-    .sermon-item,
-    .event-item,
-    .event-card,
-    .bible-doc-item,
-    .quick-link,
-    .sermon-outline-card,
-    .newsletter-card,
-    .announcement-banner {
-        background: var(--card) !important;
-        color: var(--text) !important;
-        border-color: var(--border) !important;
-    }
-
-    .main-content {
-        background: var(--bg) !important;
-    }
-
-    .give-card {
-        background-color: var(--pink-bg) !important;
-        border-color: #fce4ec !important;
-    }
-
-    .give-card .card-header h3 {
-        color: var(--pink-accent) !important;
-    }
-    .give-card .card-sub {
-        color: var(--pink-accent) !important;
-    }
-    .give-card .card-arrow {
-        color: var(--pink-accent) !important;
-    }
-
-    .sermon-item .sermon-icon {
-        background: #F0E6FF !important;
-        color: var(--primary) !important;
-    }
-
-    .info-row:hover {
-        background: var(--bg) !important;
-    }
-
-    .nav-item.active {
-        color: var(--primary) !important;
-    }
-    .nav-item.active::before {
-        background: var(--primary) !important;
-    }
-
-    .section-header a {
-        color: var(--primary) !important;
-    }
-
-    .event-card .event-badge.upcoming {
-        background: #D1FAE5 !important;
-        color: #065F46 !important;
-    }
-    .event-card .event-badge.past {
-        background: #FEE2E2 !important;
-        color: #991B1B !important;
-    }
-}
-/* ========================================
-   Sermon series badges & player (v3.1)
-   ======================================== */
-
-.series-section-title {
-    margin-top: 22px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid var(--border, #eee);
-}
-
-.series-section-title h3 {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--text, #222);
-}
-
-.empty-hint,
-.loading-text {
-    text-align: center;
-    color: var(--text-light, #999);
-    font-size: 13px;
-    padding: 28px 12px;
-}
-
-/* --- badges in sermon list --- */
-
-.sermon-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 6px;
-}
-
-.type-badge {
-    display: inline-block;
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 2.5px 8px;
-    border-radius: 20px;
-    line-height: 1.3;
-}
-
-.type-badge.audio { background: #F0E6FF; color: #6B34C9; }
-.type-badge.pdf { background: #FEF3C7; color: #B45309; }
-.type-badge.youtube { background: #FFE8E8; color: #E02F2F; }
-
-.sermon-item .sermon-play {
-    flex-shrink: 0;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: var(--primary, #C0392B);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    align-self: center;
-}
-
-.sermon-item .sermon-play svg { width: 15px; height: 15px; margin-left: 2px; }
-
-/* --- single sermon player page --- */
-
-.sermon-player-card {
-    background: var(--card-bg, #fff);
-    border-radius: 18px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-    padding: 16px;
-    margin-top: 14px;
-}
-
-.player-cover {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    border-radius: 14px;
-    overflow: hidden;
-    background: #f2f2f2;
-}
-
-.player-cover img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.player-cover-fallback {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 44px;
-}
-
-.player-series-tag {
-    position: absolute;
-    left: 10px;
-    bottom: 10px;
-    background: rgba(0, 0, 0, 0.62);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 20px;
-    backdrop-filter: blur(4px);
-}
-
-.sermon-player-card h2 {
-    font-size: 19px;
-    font-weight: 800;
-    margin-top: 14px;
-    color: var(--text, #222);
-    line-height: 1.35;
-}
-
-.player-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-top: 6px;
-    font-size: 12.5px;
-    color: var(--text-light, #888);
-}
-
-/* --- audio player --- */
-
-.audio-wrap {
-    margin-top: 14px;
-}
-
-.audio-wrap audio {
-    width: 100%;
-    border-radius: 10px;
-    outline: none;
-}
-
-.audio-hint {
-    margin-top: 6px;
-    font-size: 11.5px;
-    color: var(--text-light, #999);
-}
-
-.audio-empty {
-    margin-top: 14px;
-    background: var(--bg, #f7f7f7);
-    border: 1px dashed var(--border, #ddd);
-    border-radius: 12px;
-    padding: 14px;
-    text-align: center;
-    font-size: 12.5px;
-    color: var(--text-light, #999);
-}
-
-/* --- action buttons (YouTube / PDF) --- */
-
-.sermon-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 14px;
-}
-
-.btn-youtube,
-.btn-pdf {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    padding: 12px;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: filter 0.15s, transform 0.1s;
-}
-
-.btn-youtube {
-    background: #E02F2F;
-    color: #fff;
-}
-
-.btn-pdf {
-    background: #FFF7E6;
-    color: #B45309;
-    border: 1.5px solid #F0C36A;
-}
-
-.btn-youtube:active,
-.btn-pdf:active { transform: scale(0.98); }
-.btn-youtube:hover { filter: brightness(0.94); }
-.btn-pdf:hover { filter: brightness(0.97); }
-
-.btn-youtube svg,
-.btn-pdf svg { width: 17px; height: 17px; }
-
-/* --- description --- */
-
-.player-desc {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border, #eee);
-}
-
-.player-desc h4 {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--text, #222);
-    margin-bottom: 6px;
-}
-
-.player-desc p {
-    font-size: 13px;
-    line-height: 1.7;
-    color: var(--text-muted, #666);
-    white-space: pre-wrap;
-}
-
-/* --- podcast RSS row & copy field (More page) --- */
-
-.podcast-row .info-label { color: var(--primary, #C0392B); font-weight: 700; }
-
-.copy-field {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--bg, #f7f7f7);
-    border: 1px solid var(--border, #e5e5e5);
-    border-radius: 10px;
-    padding: 10px 12px;
-}
-
-.copy-field code {
-    flex: 1;
-    font-size: 11.5px;
-    color: var(--text, #333);
-    word-break: break-all;
-}
-
-.copy-btn {
-    flex-shrink: 0;
-    background: var(--primary, #C0392B);
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 7px 14px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.copy-btn:active { transform: scale(0.96); }
-/* ============================================================
-   系列列表格式：系列名稱當標題列 + 講道清單
-   ============================================================ */
-.series-group-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 16px;
-}
-.series-group {
-    background: var(--card-bg, #ffffff);
-    border-radius: 16px;
-    padding: 4px 14px 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-}
-.series-group-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 2px 10px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-    cursor: pointer;
-}
-.series-group-header.static {
-    cursor: default;
-}
-.sg-icon {
-    font-size: 16px;
-}
-.sg-title {
-    flex: 1;
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--text-primary, #222222);
-}
-.sg-count {
-    font-size: 12px;
-    color: var(--text-light, #888888);
-    white-space: nowrap;
-}
-.series-group .sermon-list {
-    margin-top: 4px;
-}
-.series-group .empty-hint {
-    margin: 6px 0 2px;
-}
-
-/* ===== Series list rows (main title + subtitle) ===== */
-.series-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px;
-    background: var(--surface, #ffffff);
-    border-radius: 14px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
-    cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.series-row:active {
-    transform: scale(0.985);
-}
-.series-row-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    color: #ffffff;
-    flex-shrink: 0;
-}
-.series-row-text {
-    flex: 1;
-    min-width: 0;
-}
-.sr-main {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--text-primary, #222222);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-.sr-sub {
-    margin: 3px 0 0;
-    font-size: 13px;
-    color: var(--text-light, #888888);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-/* 系列列表：右上角講道數徽章（與後台一致） */
-.series-row-count {
-    flex-shrink: 0;
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--text-primary, #222222);
-    background: var(--bg-main, #f5f5f7);
-    border: 1px solid var(--border-color, #f0f0f5);
-    padding: 4px 9px;
-    border-radius: 100px;
-    white-space: nowrap;
-}
-/* 系列列表頂部統計 */
-.series-summary {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-light, #888888);
-    padding: 2px 14px 10px;
-}
-.series-row-arrow {
-    font-size: 20px;
-    color: var(--text-light, #aaaaaa);
-    flex-shrink: 0;
-}
-.hero-subtitle {
-    margin: 2px 0 4px;
-    font-size: 14px;
-    opacity: 0.92;
+/* ════════════════════════════════════════════════════════════
+   CCAC App — 紫金設計版 (Royal Purple-Gold)
+   移植自已核准原型：app-prototype.html / app-desktop.html
+   保留全部原有 class 名稱與 CSS 變數（app.js 內嵌樣式有引用）
+   ════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#f7f3ff;
+  --card:#ffffff;
+  --ink:#1d1038;
+  --text:#2b2440;
+  --text-muted:#655c7d;
+  --text-light:#8d84a3;
+  --brand:#5b21b6;
+  --brand2:#8b5cf6;
+  --accent:#f59e0b;
+  --accent-ink:#3a2703;
+  --chip1:#ede9fe;
+  --chip2:#fef3c7;
+  --line:#e7defc;
+  --red:#d92d20;
+  --red-bg:#fdecea;
+  --green-bg:#e7f9ee;
+  --green:#067647;
+  --shadow:0 12px 30px rgba(29,16,56,.10);
+  --shadow-sm:0 6px 18px rgba(29,16,56,.07);
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  background:#e9e2f7;color:var(--text);font-size:16px;
+}
+button{font-family:inherit}
+img{display:block}
+a{text-decoration:none}
+
+/* ── 整體骨架 ─────────────────────────────── */
+.app-container{display:flex;flex-direction:column;height:100dvh;background:var(--bg)}
+.main-content{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.page{display:none;padding:0 16px 28px}
+.page.active{display:block;animation:pageIn .22s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ── 頂部標誌 ─────────────────────────────── */
+.app-header{background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:11px 16px;z-index:10;flex:none}
+.header-top{display:flex;align-items:center;max-width:1120px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:38px;height:38px;border-radius:12px;color:#fff;display:grid;place-items:center;flex:none;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 6px 14px rgba(91,33,182,.35)}
+.logo-name{font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;color:var(--ink);display:block;line-height:1.2}
+.logo-sub{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--text-muted);display:block}
+
+/* ── 底部導覽（桌面版變頂部橫列） ─────────── */
+.bottom-nav{flex:none;display:flex;background:rgba(255,255,255,.98);border-top:1px solid var(--line);
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10}
+.nav-item{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:12px;color:#a79fb8;cursor:pointer;padding:2px 0}
+.nav-item.active{color:var(--brand);font-weight:700}
+
+/* ── 頁面大標題 ───────────────────────────── */
+.page-header{padding:20px 2px 2px}
+.page-header h2{font-family:"Noto Serif TC",serif;font-size:27px;font-weight:900;color:var(--ink)}
+.page-header h2::before{content:"";display:inline-block;width:22px;height:4px;border-radius:2px;
+  background:linear-gradient(90deg,var(--brand),var(--accent));vertical-align:middle;margin-right:10px}
+.page-subtitle{font-size:14.5px;color:var(--text-muted);margin-top:5px}
+
+/* ── 區塊標題 ─────────────────────────────── */
+.section-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.section-header h3{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:900;color:var(--ink)}
+.section-header h3::before{content:"";display:inline-block;width:20px;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,var(--brand),var(--accent));vertical-align:middle;margin-right:9px}
+.section-header a{font-size:14px;color:var(--brand);font-weight:700}
+
+/* ── 首頁主視覺輪播 ───────────────────────── */
+.hero-carousel{position:relative;border-radius:26px;overflow:hidden;margin-top:14px;height:330px;
+  box-shadow:0 14px 34px rgba(20,10,50,.22);background:#241543}
+.hero-carousel::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(38,16,86,.88))}
+.carousel-slides{position:absolute;inset:0}
+.carousel-slide{position:absolute;inset:0}
+.carousel-slide img{width:100%;height:100%;object-fit:cover}
+.carousel-dots{position:absolute;top:12px;right:14px;display:flex;gap:6px;z-index:6}
+.carousel-dot{width:8px;height:8px;border-radius:99px;border:none;background:rgba(255,255,255,.55);cursor:pointer;padding:0;transition:all .2s}
+.carousel-dot.active{background:#fff;width:22px}
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:38px;height:38px;border-radius:50%;
+  background:rgba(20,10,40,.35);color:#fff;border:none;font-size:22px;line-height:1;cursor:pointer;backdrop-filter:blur(4px)}
+.carousel-arrow.prev{left:10px}.carousel-arrow.next{right:10px}
+.hero-overlay{position:absolute;left:20px;right:20px;bottom:18px;z-index:3;color:#fff;pointer-events:none}
+.hero-eyebrow{font-size:16.5px;letter-spacing:.18em;color:#ffd98a;font-weight:700}
+.hero-title{font-family:"Noto Serif TC",serif;font-size:31px;font-weight:900;line-height:1.3;margin-top:6px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero-sub{font-size:14.5px;opacity:.94;margin-top:6px;line-height:1.6}
+.hero-cta{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;margin-top:13px;background:var(--accent);
+  color:var(--accent-ink);font-weight:700;font-size:14.5px;padding:10px 18px;border:none;border-radius:999px;cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.hero-cta svg{fill:currentColor}
+
+/* ── 首頁：最新講道大卡 ───────────────────── */
+.home-latest-section{margin-top:24px}
+.feature-card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer}
+.feature-cover{position:relative}
+.feature-cover img{width:100%;height:210px;object-fit:cover}
+.feature-cover-fallback{height:210px}
+.feature-play{position:absolute;right:16px;bottom:16px;width:54px;height:54px;border-radius:50%;background:var(--accent);
+  display:grid;place-items:center;color:var(--accent-ink);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.feature-play svg{width:22px;height:22px;margin-left:3px}
+.feature-body{padding:16px 18px 18px}
+.feature-tag{display:inline-flex;font-size:12.5px;font-weight:700;color:var(--brand);background:var(--chip1);padding:4px 11px;border-radius:999px}
+.feature-body h3{font-family:"Noto Serif TC",serif;font-size:18.5px;font-weight:700;line-height:1.5;margin-top:9px;color:var(--ink)}
+.feature-meta{font-size:15px;color:var(--text-muted);margin-top:6px}
+
+/* ── 首頁三張功能卡（大綱／週報／奉獻） ────── */
+.sermon-outline-card,.newsletter-card,.give-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  padding:16px 52px 16px 18px;margin-top:14px;position:relative;cursor:pointer}
+.card-header{display:flex;align-items:center;gap:12px}
+.card-icon{width:44px;height:44px;border-radius:14px;background:var(--chip1);color:var(--brand);display:grid;place-items:center;flex:none}
+.newsletter-card .card-icon{background:var(--chip2);color:#b97e0e}
+.card-header h3{font-size:16.5px;color:var(--ink)}
+.card-date{margin-left:auto;font-size:13.5px;color:var(--text-muted)}
+.card-hint,.card-sub{font-size:14px;color:var(--text-muted);margin-top:8px}
+.card-arrow{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--brand2);font-weight:700}
+
+/* ── 首頁：公告／活動／快速連結／金句 ─────── */
+.announcements-section,.events-section{margin-top:24px}
+.announcement-banner{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:13px 16px;margin-top:10px;cursor:pointer}
+.ann-icon{width:38px;height:38px;border-radius:12px;background:var(--chip1);color:var(--brand);display:grid;place-items:center;flex:none}
+.ann-content{flex:1;display:flex;flex-direction:column;min-width:0}
+.ann-content strong{font-size:15.5px;color:var(--ink)}
+.ann-time{font-size:13px;color:var(--text-muted)}
+.ann-arrow{color:var(--brand2);font-weight:700}
+.event-item{display:flex;gap:14px;background:var(--card);border-radius:16px;box-shadow:var(--shadow-sm);
+  padding:13px 16px;margin-top:10px;cursor:pointer;align-items:center}
+.event-date-mini{background:var(--chip1);color:var(--brand);font-weight:700;border-radius:12px;
+  padding:8px 10px;font-size:14px;text-align:center;min-width:66px;flex:none}
+.event-info-mini h4{font-size:16px;color:var(--ink)}
+.event-info-mini p{font-size:14px;color:var(--text-muted);margin-top:2px}
+.quick-links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.quick-link{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 8px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--brand);font-weight:700;font-size:15px;cursor:pointer}
+.verse-block{margin-top:26px;text-align:center;padding:14px 18px 2px;border-top:1px solid var(--line)}
+.verse-cross{color:var(--accent);display:flex;justify-content:center;margin-bottom:5px}
+.verse-block p{font-family:"Noto Serif TC",serif;font-size:16.5px;line-height:1.7;color:var(--ink);font-weight:600}
+.verse-block span{display:block;margin-top:5px;font-size:13px;letter-spacing:.22em;color:var(--brand);font-weight:700}
+
+/* ── 講道：系列列表 ───────────────────────── */
+.series-summary{font-size:14.5px;color:var(--text-muted);padding:14px 2px 2px}
+.series-group-list{margin-top:6px}
+.series-row{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;
+  box-shadow:var(--shadow-sm);padding:12px 16px;margin-top:12px;cursor:pointer}
+.series-row:active,.sermon-item:active,.event-card:active{transform:scale(.99)}
+.series-row-cover{width:58px;height:58px;border-radius:14px;object-fit:cover;flex:none}
+.series-row-icon{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;color:#fff;
+  font-family:"Noto Serif TC",serif;font-size:24px;font-weight:900;flex:none}
+.series-row-text{flex:1;min-width:0}
+.sr-main{font-size:17px;font-weight:700;color:var(--ink)}
+.sr-sub{font-size:14px;color:var(--text-muted);margin-top:2px}
+.series-row-count{font-size:13.5px;color:var(--brand);background:var(--chip1);padding:4px 10px;border-radius:999px;font-weight:700;flex:none}
+.series-row-arrow{font-size:20px;color:var(--brand2);font-weight:700;flex:none}
+.loading-text,.empty-hint{text-align:center;color:var(--text-light);font-size:14.5px;padding:34px 10px}
+
+/* ── 講道：系列內頁 ───────────────────────── */
+.btn-back{display:inline-flex;gap:8px;align-items:center;color:var(--brand);font-weight:700;font-size:15px;padding:14px 2px 2px;cursor:pointer}
+.btn-back svg{width:20px;height:20px}
+.series-hero{border-radius:22px;overflow:hidden;position:relative;box-shadow:var(--shadow);min-height:190px;margin-top:10px}
+.series-hero img{width:100%;height:300px;object-fit:cover}
+.series-hero-overlay{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 18px;color:#fff;
+  background:linear-gradient(180deg,transparent,rgba(10,6,26,.86))}
+.series-hero-overlay h2{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:900}
+.hero-subtitle{font-size:15px;opacity:.92;margin-top:3px}
+.series-hero-overlay p{font-size:14.5px;opacity:.92;margin-top:4px}
+.series-desc{margin-top:14px;font-size:15.5px;line-height:1.75}
+.sermon-list{margin-top:6px}
+.sermon-item{display:flex;gap:13px;background:var(--card);border-radius:18px;box-shadow:var(--shadow-sm);
+  padding:13px 15px;margin-top:11px;align-items:center;cursor:pointer}
+.sermon-icon{width:62px;height:62px;border-radius:14px;overflow:hidden;background:var(--chip1);color:var(--brand);
+  display:grid;place-items:center;flex:none}
+.sermon-icon img{width:100%;height:100%;object-fit:cover}
+.sermon-icon svg{width:24px;height:24px}
+.sermon-info{flex:1;min-width:0}
+.sermon-info h4{font-size:16px;line-height:1.45;color:var(--ink)}
+.sermon-info .meta{display:flex;gap:6px;font-size:13.5px;color:var(--text-muted);margin-top:3px;flex-wrap:wrap}
+.sermon-badges{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.type-badge{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--chip1);color:var(--brand);font-weight:700}
+.type-badge.pdf{background:var(--chip2);color:#b97e0e}
+.type-badge.youtube{background:var(--red-bg);color:var(--red)}
+.sermon-play{width:40px;height:40px;border-radius:50%;background:var(--chip1);color:var(--brand);display:grid;place-items:center;flex:none}
+.sermon-play svg{width:17px;height:17px;margin-left:2px}
+.sermon-arrow{color:var(--brand2);font-size:19px;font-weight:700;flex:none}
+
+/* ── 講道：播放頁 ─────────────────────────── */
+.sermon-player-card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;margin-top:10px}
+.player-cover{position:relative}
+.player-cover img{width:100%;height:300px;object-fit:cover}
+.player-cover-fallback{height:220px;display:grid;place-items:center;font-size:52px;color:#fff}
+.player-series-tag{position:absolute;left:16px;bottom:16px;background:rgba(20,10,40,.66);color:#fff;
+  padding:5px 12px;border-radius:999px;font-size:13.5px;backdrop-filter:blur(4px)}
+.sermon-player-card h2{font-family:"Noto Serif TC",serif;font-size:22px;font-weight:700;line-height:1.5;padding:20px 22px 0;color:var(--ink)}
+.player-meta{display:flex;gap:7px;padding:8px 22px 0;color:var(--text-muted);font-size:15px;flex-wrap:wrap}
+.audio-wrap{padding:16px 22px 0}
+.audio-hint{font-size:13.5px;color:var(--text-muted);margin-top:8px}
+.audio-empty{margin:16px 22px 0;background:var(--bg);border-radius:12px;padding:14px;font-size:14.5px;color:var(--text-muted)}
+.sermon-actions{display:flex;gap:10px;padding:16px 22px 0;flex-wrap:wrap}
+.btn-youtube,.btn-pdf{display:inline-flex;gap:8px;align-items:center;border:none;cursor:pointer;
+  font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px}
+.btn-youtube{background:#e62117;color:#fff}
+.btn-pdf{background:var(--chip1);color:var(--brand)}
+.btn-youtube svg,.btn-pdf svg{width:18px;height:18px}
+.player-desc{padding:18px 22px 24px}
+.player-desc h4{font-size:16.5px;margin-bottom:6px;color:var(--ink)}
+.player-desc p{font-size:15.5px;line-height:1.75}
+
+/* ── 聖經 ─────────────────────────────────── */
+.bible-version-pills{display:flex;gap:8px;margin:16px 0 4px;flex-wrap:wrap}
+.bible-pill{padding:9px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);
+  font-size:15px;font-weight:700;color:var(--text-muted);cursor:pointer}
+.bible-pill.active{border-color:var(--brand);color:var(--brand);background:var(--chip1)}
+.bible-version-bar{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.bible-version-badge{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;font-weight:700;
+  font-size:14.5px;padding:7px 14px;border-radius:999px}
+.bible-version-note{font-size:14px;color:var(--text-muted)}
+.bible-section-title{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:900;color:var(--ink);margin:24px 0 12px}
+.bible-section-title small{font-size:13px;color:var(--text-muted);font-family:"Noto Sans TC",sans-serif;font-weight:500;margin-left:6px}
+.bible-book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.bible-book-btn{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 8px;
+  text-align:center;cursor:pointer;box-shadow:var(--shadow-sm)}
+.bible-book-name{display:block;font-size:16px;font-weight:700;color:var(--ink)}
+.bible-book-meta{font-size:12.5px;color:var(--text-muted)}
+.bible-back-btn{background:none;border:none;color:var(--brand);font-weight:700;font-size:15.5px;cursor:pointer;padding:14px 0 2px}
+.bible-reader-title{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:900;color:var(--ink);margin-top:8px}
+.bible-reader-title small{font-size:15px;color:var(--text-muted);font-weight:500}
+.bible-reader-sub{font-size:14.5px;color:var(--text-muted);margin-top:5px}
+.bible-chapter-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.bible-chapter-btn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 0;
+  font-size:16px;font-weight:700;color:var(--brand);cursor:pointer}
+.bible-audio-bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:16px;background:var(--card);
+  border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.bible-audio-btn{background:var(--chip1);color:var(--brand);border:none;font-weight:700;font-size:14.5px;
+  padding:9px 15px;border-radius:999px;cursor:pointer}
+.bible-audio-voice{font-size:14px;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--text);max-width:210px}
+.bible-audio-state{font-size:14px;color:var(--brand);font-weight:700}
+.bible-font-bar{display:flex;align-items:center;gap:12px;margin-top:12px}
+.bible-font-btn{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);
+  color:var(--brand);font-weight:700;cursor:pointer;font-size:14px}
+.bible-font-btn-lg{font-size:17px}
+.bible-font-size-label{font-size:14px;color:var(--text-muted)}
+.bible-verses{margin-top:12px;line-height:1.9}
+.bible-verse{padding:5px 9px;border-radius:10px;cursor:pointer}
+.bible-verse.reading{background:var(--chip2)}
+.bible-verse-num{color:var(--brand);font-weight:700;font-size:.72em;margin-right:7px}
+.bible-chapter-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.bible-nav-btn{background:var(--card);border:1.5px solid var(--line);color:var(--brand);font-weight:700;
+  font-size:15px;padding:11px 18px;border-radius:999px;cursor:pointer}
+.bible-doc-item{display:flex;gap:13px;background:var(--card);border-radius:16px;box-shadow:var(--shadow-sm);
+  padding:14px 16px;margin-top:11px;align-items:center;cursor:pointer}
+.bible-doc-icon{font-size:24px;flex:none}
+.bible-doc-info{flex:1;min-width:0}
+.bible-doc-info h4{font-size:15.5px;color:var(--ink)}
+.bible-doc-meta{font-size:13px;color:var(--text-muted)}
+.bible-doc-desc{font-size:13.5px;color:var(--text-muted);margin-top:2px}
+.bible-doc-arrow{font-size:19px;flex:none}
+
+/* ── 活動 ─────────────────────────────────── */
+.event-photos-carousel{position:relative;border-radius:22px;overflow:hidden;margin-top:16px;height:250px;
+  box-shadow:var(--shadow);background:#241543}
+.event-photos-carousel .carousel-slides{position:absolute;inset:0}
+.event-photos-carousel .carousel-dots{position:absolute;top:12px;right:14px;left:auto;bottom:auto;display:flex;gap:6px;z-index:6}
+.photo-caption{position:absolute;left:0;right:0;bottom:0;padding:32px 16px 12px;color:#fff;z-index:2;
+  background:linear-gradient(180deg,transparent,rgba(10,6,26,.78));font-weight:700;font-size:15.5px}
+.events-list{margin-top:6px}
+.event-card{display:flex;gap:15px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  padding:17px;margin-top:13px;cursor:pointer;align-items:flex-start}
+.event-date-large{flex:none;width:66px;text-align:center;background:var(--chip1);border-radius:16px;
+  padding:9px 0;color:var(--brand);display:flex;flex-direction:column}
+.event-month{font-size:13px;font-weight:700}
+.event-day{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:900;line-height:1.15}
+.event-weekday{font-size:12.5px}
+.event-details{flex:1;min-width:0}
+.event-details h4{font-size:17px;color:var(--ink)}
+.event-time,.event-location{font-size:14.5px;color:var(--text-muted);margin-top:3px}
+.event-desc{font-size:14.5px;margin-top:6px;line-height:1.6}
+.event-badge{display:inline-block;margin-top:9px;font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:999px}
+.event-badge.upcoming{background:var(--green-bg);color:var(--green)}
+.event-badge.past{background:#f1eef8;color:var(--text-muted)}
+.past-event{opacity:.62}
+.event-arrow{color:var(--brand2);font-weight:700;font-size:19px;flex:none}
+
+/* ── 更多 ─────────────────────────────────── */
+.info-header{display:flex;gap:10px;align-items:center;margin:22px 0 2px}
+.info-header .info-label{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:900;color:var(--ink)}
+.info-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;margin-top:14px}
+.info-row{display:flex;align-items:center;gap:13px;padding:15px 18px;cursor:pointer}
+.info-row + .info-row{border-top:1px solid var(--line)}
+.info-icon{width:40px;height:40px;border-radius:13px;background:var(--chip1);color:var(--brand);display:grid;place-items:center;flex:none}
+.info-icon.spotify-icon{background:var(--green-bg)}
+.info-label{font-size:16px;font-weight:500;color:var(--ink);flex:1}
+.info-arrow{color:var(--brand2);font-weight:700;font-size:18px;flex:none}
+.about-text{margin-top:22px;font-size:15.5px;line-height:1.85}
+.about-text p + p{margin-top:10px}
+
+/* ── 彈出視窗／Toast／複製欄 ──────────────── */
+.modal-overlay{position:fixed;inset:0;background:rgba(23,11,51,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;width:100%;max-width:480px;max-height:86dvh;overflow-y:auto;border-radius:26px 26px 0 0;
+  padding:26px 24px calc(26px + env(safe-area-inset-bottom));animation:modalUp .25s ease}
+@keyframes modalUp{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.modal h3{font-family:"Noto Serif TC",serif;font-size:21px;font-weight:900;color:var(--ink);margin-bottom:8px}
+.modal .subtitle{color:var(--text-muted);font-size:14.5px;margin-bottom:10px}
+.modal p{font-size:15.5px;line-height:1.7}
+.modal .info-row{background:var(--bg);border-radius:16px}
+.modal .info-row + .info-row{border-top:none;margin-top:10px}
+.modal-close{display:block;width:100%;margin-top:14px;background:linear-gradient(120deg,var(--brand),var(--brand2));
+  color:#fff;border:none;font-weight:700;font-size:16px;padding:13px;border-radius:999px;cursor:pointer}
+.modal-close.secondary{background:var(--chip1);color:var(--brand)}
+.copy-field{display:flex;gap:9px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;align-items:center}
+.copy-field code{flex:1;font-size:13px;word-break:break-all;color:var(--brand)}
+.copy-btn{background:var(--brand);color:#fff;border:none;font-weight:700;padding:8px 15px;border-radius:999px;cursor:pointer;flex:none}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#170b33;color:#fff;
+  font-size:14.5px;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:all .25s;z-index:60;
+  max-width:88vw;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── 手機專屬：奉獻圖標紅色（Matt 指定，只限手機） ── */
+@media (max-width:899px){
+  .give-card .card-icon{background:var(--red-bg);color:var(--red)}
+  .give-row .info-icon{background:var(--red-bg);color:var(--red)}
+}
+
+/* ═══════════ 桌面版 ≥900px ═══════════ */
+@media (min-width:900px){
+  .page{max-width:1120px;margin:0 auto;padding:0 24px 40px;width:100%}
+  .app-header{order:0;padding:14px 24px}
+  .bottom-nav{order:1;justify-content:center;gap:6px;border-top:none;border-bottom:1px solid var(--line);
+    padding:10px 6px;background:rgba(255,255,255,.98)}
+  .main-content{order:2}
+  .nav-item{flex:none;flex-direction:row;gap:8px;font-size:15.5px;padding:9px 20px;border-radius:999px}
+  .nav-item.active{background:var(--chip1)}
+  .logo-mark{width:42px;height:42px;border-radius:13px}
+  .logo-name{font-size:19px}
+  .hero-carousel{height:460px;margin-top:26px;border-radius:28px}
+  .hero-overlay{left:52px;bottom:44px}
+  .hero-eyebrow{font-size:24px;letter-spacing:.12em}
+  .hero-title{font-size:48px}
+  .hero-sub{font-size:16.5px}
+  .page-header h2{font-size:34px}
+  .section-header h3{font-size:24px}
+  /* 最新講道：左右兩欄 */
+  .feature-card{display:grid;grid-template-columns:1.12fr 1fr}
+  .feature-cover img,.feature-cover-fallback{height:100%;min-height:310px}
+  .feature-body{padding:28px;display:flex;flex-direction:column;justify-content:center}
+  .feature-body h3{font-size:23px}
+  /* 首頁三卡橫排 */
+  #page-home .sermon-outline-card,#page-home .newsletter-card,#page-home .give-card{margin-top:14px}
+  .home-cards-row{display:contents}
+  /* 系列列表兩欄 */
+  .series-group-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .series-row{margin-top:0}
+  .series-summary{grid-column:1 / -1}
+  /* 講道列表兩欄 */
+  .sermon-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .sermon-item{margin-top:0}
+  .series-hero img{height:380px}
+  /* 聖經書卷六欄、章節十欄 */
+  .bible-book-grid{grid-template-columns:repeat(6,1fr)}
+  .bible-chapter-grid{grid-template-columns:repeat(10,1fr)}
+  .bible-verses{max-width:820px}
+  /* 活動兩欄 */
+  .events-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .event-card{margin-top:0}
+  .event-photos-carousel{height:330px}
+  /* 更多：公告與連結並排的留白 */
+  .info-card{max-width:760px}
+  .about-text{max-width:760px}
+  .player-cover img{height:400px}
+  .modal-overlay{align-items:center}
+  .modal{border-radius:26px}
+  .toast{bottom:44px}
+  .quick-links{max-width:560px}
 }
