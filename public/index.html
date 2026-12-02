@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>CCAC - 基督教會</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
     <link rel="manifest" href="/manifest.json">
@@ -20,10 +20,28 @@
         <div class="header-top">
             <div class="header-left">
                 <div class="logo">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <path d="M12 2v20M5 9h14M7 5h10"/>
-                    </svg>
-                    <span>CCAC</span>
+                    <span class="logo-mark"><svg
+  class="lucide lucide-church"
+  xmlns="http://www.w3.org/2000/svg"
+  width="21"
+  height="21"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 9h4" />
+  <path d="M12 7v5" />
+  <path d="M14 22v-4a2 2 0 0 0-4 0v4" />
+  <path d="M18 22V5.618a1 1 0 0 0-.553-.894l-4.553-2.277a2 2 0 0 0-1.788 0L6.553 4.724A1 1 0 0 0 6 5.618V22" />
+  <path d="m18 7 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.618a1 1 0 0 1 .553-.894L6 7" />
+</svg></span>
+                    <span class="logo-text">
+                        <span class="logo-name">CCAC Granada Hills</span>
+                        <span class="logo-sub">Chinese Christian Assembly</span>
+                    </span>
                 </div>
             </div>
         </div>
@@ -41,12 +59,58 @@
                     <!-- 圖片由 JavaScript 動態載入 -->
                 </div>
                 <div class="carousel-dots" id="carouselDots"></div>
+                <div class="hero-overlay">
+                    <div class="hero-eyebrow">主日崇拜 · SUNDAY WORSHIP</div>
+                    <h1 class="hero-title">歡迎來到神的家</h1>
+                    <p class="hero-sub">粵語崇拜 上午 9:00 · 英語 9:00 / 10:45 · 國語 10:45</p>
+                    <button class="hero-cta" onclick="switchPage('sermons')"><svg
+  class="lucide lucide-play"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <polygon points="6 3 20 12 6 21 6 3" />
+</svg> 收聽最新講道</button>
+                </div>
+            </section>
+
+            <!-- 最新講道（由 JavaScript 載入） -->
+            <section class="home-latest-section">
+                <div class="section-header">
+                    <h3>最新講道</h3>
+                    <a href="#" onclick="switchPage('sermons');return false">全部講道 →</a>
+                </div>
+                <div id="homeLatest"></div>
             </section>
 
             <!-- 講道大綱 -->
             <section class="sermon-outline-card" onclick="switchPage('sermons')">
                 <div class="card-header">
-                    <span class="card-icon">📋</span>
+                    <span class="card-icon"><svg
+  class="lucide lucide-notebook-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="21"
+  height="21"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+  <path d="M2 6h4" />
+  <path d="M2 10h4" />
+  <path d="M2 14h4" />
+  <path d="M2 18h4" />
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+</svg></span>
                     <h3>講道大綱</h3>
                     <span class="card-date" id="sermonDate">(載入中...)</span>
                 </div>
@@ -57,7 +121,23 @@
             <!-- 週報 -->
             <section class="newsletter-card" onclick="openNewsletter()">
                 <div class="card-header">
-                    <span class="card-icon">📰</span>
+                    <span class="card-icon"><svg
+  class="lucide lucide-newspaper"
+  xmlns="http://www.w3.org/2000/svg"
+  width="21"
+  height="21"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+  <path d="M18 14h-8" />
+  <path d="M15 18h-5" />
+  <path d="M10 6h8v4h-8V6Z" />
+</svg></span>
                     <h3>教會週報</h3>
                     <span class="card-date">CCAC 週報</span>
                 </div>
@@ -67,17 +147,33 @@
             <!-- 奉獻 -->
             <section class="give-card" onclick="showModal('give')">
                 <div class="card-header">
-                    <span class="card-icon">❤️</span>
+                    <span class="card-icon"><svg
+  class="lucide lucide-heart-handshake"
+  xmlns="http://www.w3.org/2000/svg"
+  width="21"
+  height="21"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+  <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" />
+  <path d="m18 15-2-2" />
+  <path d="m15 18-2-2" />
+</svg></span>
                     <h3>奉獻給 CCAC</h3>
                 </div>
-                <p class="card-sub">線上奉獻平台</p>
+                <p class="card-sub">以感恩的心回應神的恩典</p>
                 <div class="card-arrow">→</div>
             </section>
 
             <!-- 公告區域 -->
             <section class="announcements-section">
                 <div class="section-header">
-                    <h3>📢 最新公告</h3>
+                    <h3>最新公告</h3>
                     <a href="#" onclick="switchPage('more');return false">查看全部 →</a>
                 </div>
                 <div id="homeAnnouncements"></div>
@@ -101,10 +197,21 @@
                     <span>講道</span>
                 </div>
                 <div class="quick-link" onclick="switchPage('bible')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4 6h16M4 12h16M4 18h10"/>
-                        <rect x="2" y="3" width="20" height="18" rx="2"/>
-                    </svg>
+                    <svg
+  class="lucide lucide-book-open"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 7v14" />
+  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+</svg>
                     <span>聖經</span>
                 </div>
                 <div class="quick-link" onclick="switchPage('events')">
@@ -117,6 +224,26 @@
                     <span>活動</span>
                 </div>
             </section>
+
+            <!-- 金句 -->
+            <section class="verse-block">
+                <div class="verse-cross"><svg
+  class="lucide lucide-cross"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h4a1 1 0 0 1 1 1v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4a1 1 0 0 1 1-1h4a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-4a1 1 0 0 1-1-1V4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4a1 1 0 0 1-1 1z" />
+</svg></div>
+                <p>「人對我說：我們往耶和華的殿去，我就歡喜。」</p>
+                <span>詩篇 122:1</span>
+            </section>
         </div>
 
         <!-- ===== 講道頁面 ===== -->
@@ -125,7 +252,7 @@
             <!-- 1️⃣ 系列列表 -->
             <div id="sermonSeriesView">
                 <div class="page-header">
-                    <h2>🎬 講道</h2>
+                    <h2>講道</h2>
                     <p class="page-subtitle">按系列瀏覽講道與大綱</p>
                 </div>
                 <div class="series-group-list" id="seriesListContainer"></div>
@@ -159,7 +286,7 @@
         <!-- ===== 聖經頁面 ===== -->
         <div class="page" id="page-bible">
             <div class="page-header">
-                <h2>📖 聖經</h2>
+                <h2>聖經</h2>
                 <p class="page-subtitle">和合本 / 简体 / KJV • 全書章節閱讀</p>
             </div>
             <div class="bible-content" id="bibleContent">
@@ -170,7 +297,7 @@
         <!-- ===== 活動頁面 ===== -->
         <div class="page" id="page-events">
             <div class="page-header">
-                <h2>📅 活動</h2>
+                <h2>活動</h2>
                 <p class="page-subtitle">教會活動與照片</p>
             </div>
 
@@ -191,14 +318,28 @@
         <!-- ===== 更多頁面 ===== -->
         <div class="page" id="page-more">
             <div class="page-header">
-                <h2>📌 更多</h2>
+                <h2>更多</h2>
                 <p class="page-subtitle">教會資訊與資源</p>
             </div>
 
             <!-- 公告完整列表 -->
             <section>
                 <div class="info-header">
-                    <span class="info-icon">📢</span>
+                    <span class="info-icon"><svg
+  class="lucide lucide-bell"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+</svg></span>
                     <span class="info-label">公告</span>
                 </div>
                 <div id="moreAnnouncements"></div>
@@ -207,33 +348,126 @@
             <!-- 連結 -->
             <section class="info-card">
                 <div class="info-row" onclick="showModal('about')">
-                    <span class="info-icon">📍</span>
+                    <span class="info-icon"><svg
+  class="lucide lucide-map-pin"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</svg></span>
                     <span class="info-label">關於我們</span>
                     <span class="info-arrow">→</span>
                 </div>
-                <div class="info-row" onclick="showModal('give')">
-                    <span class="info-icon">❤️</span>
+                <div class="info-row give-row" onclick="showModal('give')">
+                    <span class="info-icon"><svg
+  class="lucide lucide-heart-handshake"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+  <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" />
+  <path d="m18 15-2-2" />
+  <path d="m15 18-2-2" />
+</svg></span>
                     <span class="info-label">奉獻</span>
                     <span class="info-arrow">→</span>
                 </div>
                 <div class="info-row" onclick="showToast('電子郵件訂閱功能開發中')">
-                    <span class="info-icon">✉️</span>
+                    <span class="info-icon"><svg
+  class="lucide lucide-mail"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="20" height="16" x="2" y="4" rx="2" />
+  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+</svg></span>
                     <span class="info-label">電子郵件訂閱</span>
                     <span class="info-arrow">→</span>
                 </div>
                 <div class="info-row" onclick="openSiteLink('facebook')">
-                    <span class="info-icon">📘</span>
+                    <span class="info-icon"><svg
+  class="lucide lucide-facebook"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+</svg></span>
                     <span class="info-label">Facebook</span>
                     <span class="info-arrow">→</span>
                 </div>
                 <div class="info-row" onclick="openSiteLink('website')">
-                    <span class="info-icon">🌐</span>
+                    <span class="info-icon"><svg
+  class="lucide lucide-globe"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" />
+</svg></span>
                     <span class="info-label">CCAC 網站</span>
                     <span class="info-arrow">→</span>
                 </div>
                 <div class="info-row podcast-row" onclick="showPodcastModal()">
-                    <span class="info-icon">🎙️</span>
+                    <span class="info-icon"><svg
+  class="lucide lucide-podcast"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16.85 18.58a9 9 0 1 0-9.7 0" />
+  <path d="M8 14a5 5 0 1 1 8 0" />
+  <circle cx="12" cy="11" r="1" />
+  <path d="M13 17a1 1 0 1 0-2 0l.5 4.5a.5.5 0 1 0 1 0Z" />
+</svg></span>
                     <span class="info-label">播客訂閱 (RSS)</span>
+                    <span class="info-arrow">→</span>
+                </div>
+                <div class="info-row" onclick="openExternal('https://open.spotify.com/show/3C0KX3UdfIO0UgtGGhkHdx')">
+                    <span class="info-icon spotify-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1db954"/><g stroke="#fff" stroke-width="1.9" stroke-linecap="round" fill="none"><path d="M7.2 9.6c3.2-1 6.7-.7 9.6.9"/><path d="M7.6 12.6c2.7-.8 5.6-.5 8 .9"/><path d="M8 15.4c2.2-.6 4.5-.4 6.5.8"/></g></svg></span>
+                    <span class="info-label">在 Spotify 收聽</span>
                     <span class="info-arrow">→</span>
                 </div>
             </section>
@@ -257,33 +491,85 @@
             <span>首頁</span>
         </button>
         <button class="nav-item" onclick="switchPage('sermons')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="5 3 19 12 5 21 5 3"/>
-            </svg>
+            <svg
+  class="lucide lucide-music"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9 18V5l12-2v13" />
+  <circle cx="6" cy="18" r="3" />
+  <circle cx="18" cy="16" r="3" />
+</svg>
             <span>講道</span>
         </button>
         <button class="nav-item" onclick="switchPage('bible')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4 6h16M4 12h16M4 18h10"/>
-                <rect x="2" y="3" width="20" height="18" rx="2"/>
-            </svg>
+            <svg
+  class="lucide lucide-book-open"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 7v14" />
+  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+</svg>
             <span>聖經</span>
         </button>
         <button class="nav-item" onclick="switchPage('events')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                <line x1="16" y1="2" x2="16" y2="6"/>
-                <line x1="8" y1="2" x2="8" y2="6"/>
-                <line x1="3" y1="10" x2="21" y2="10"/>
-            </svg>
+            <svg
+  class="lucide lucide-calendar-days"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" />
+  <path d="M8 14h.01" />
+  <path d="M12 14h.01" />
+  <path d="M16 14h.01" />
+  <path d="M8 18h.01" />
+  <path d="M12 18h.01" />
+  <path d="M16 18h.01" />
+</svg>
             <span>活動</span>
         </button>
         <button class="nav-item" onclick="switchPage('more')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="1"/>
-                <circle cx="19" cy="12" r="1"/>
-                <circle cx="5" cy="12" r="1"/>
-            </svg>
+            <svg
+  class="lucide lucide-ellipsis"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="1" />
+  <circle cx="19" cy="12" r="1" />
+  <circle cx="5" cy="12" r="1" />
+</svg>
             <span>更多</span>
         </button>
     </nav>
