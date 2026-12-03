@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#faf8fd">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>CCAC - 基督教會</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -44,6 +46,9 @@
                     </span>
                 </div>
             </div>
+            <button class="hdr-icon" onclick="showPodcastModal()" aria-label="Podcast 講道">
+                <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M21 14h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z"/><path d="M3 14v-2a9 9 0 0 1 18 0v2"/></svg>
+            </button>
         </div>
     </header>
 
@@ -53,15 +58,21 @@
         <!-- ===== 首頁 ===== -->
         <div class="page active" id="page-home">
 
+            <div class="cong-tabs">
+                <button class="cong-tab active" onclick="setCongregation('yue', this)">粵語堂</button>
+                <button class="cong-tab" onclick="setCongregation('guo', this)">國語堂</button>
+                <button class="cong-tab" onclick="setCongregation('eng', this)">English</button>
+            </div>
+
             <section class="hero-carousel" id="heroCarousel">
                 <div class="carousel-slides" id="carouselSlides">
                     <!-- 圖片由 JavaScript 動態載入 -->
                 </div>
                 <div class="carousel-dots" id="carouselDots"></div>
                 <div class="hero-overlay">
-                    <div class="hero-eyebrow">主日崇拜 · SUNDAY WORSHIP</div>
+                    <div class="hero-eyebrow" id="heroEyebrow">主日崇拜 · SUNDAY WORSHIP</div>
                     <h1 class="hero-title">歡迎來到神的家</h1>
-                    <p class="hero-sub">粵語崇拜 上午 9:00 · 英語 9:00 / 10:45 · 國語 10:45<br>15950 Chatsworth St, Granada Hills</p>
+                    <p class="hero-sub"><span id="heroTimes">粵語崇拜 上午 9:00 · 英語 9:00 / 10:45 · 國語 10:45</span><br>15950 Chatsworth St, Granada Hills</p>
                     <div class="hero-ctas">
                         <button class="hero-cta" onclick="switchPage('sermons')"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" /></svg> 收聽最新講道</button>
                         <button class="hero-cta ghost" onclick="switchPage('events')">聚會時間</button>
@@ -88,7 +99,7 @@
                 <div class="series-grid" id="homeSeries"></div>
             </section>
 
-            <section class="block">
+            <section class="block church-life">
                 <div class="sec-head"><h2>教會生活</h2></div>
                 <div class="rows">
         <a class="row" href="#" onclick="switchPage('sermons');return false"><span class="ic c1"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
@@ -105,6 +116,7 @@
   <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" />
   <path d="m18 15-2-2" />
   <path d="m15 18-2-2" /></svg></span><span class="row-text"><b>奉獻支持</b><span class="desc">以感恩的心回應神的恩典</span></span><span class="arr">›</span></a>
+        <a class="row" href="#" onclick="switchPage('events');return false"><span class="ic c2"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /></svg></span><span class="row-text"><b>即將舉行活動</b><span class="desc">教會活動與聚會日程</span></span><span class="arr">›</span></a>
                 </div>
             </section>
 
