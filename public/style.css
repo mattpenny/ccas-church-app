@@ -176,7 +176,6 @@ a{-webkit-tap-highlight-color:transparent}
   .series-grid .series-card:nth-child(n+5){display:none}
 }
 .sub-d{display:none}
-.cong-tabs{display:none}
 .hdr-icon{display:none}
 .home-recent{display:none}
 .search-pill{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);
@@ -497,12 +496,6 @@ a{-webkit-tap-highlight-color:transparent}
 @media (max-width:899px){
   /* 頂部工具圖標（Subsplash 式） */
   .hdr-icon{display:grid;place-items:center;width:42px;height:42px;border:none;background:none;color:var(--ink);cursor:pointer;flex:none}
-  /* 堂會分頁（Subsplash 式） */
-  .cong-tabs{display:flex;gap:32px;background:#fff;margin:0 -20px;padding:15px 22px 0;border-bottom:1px solid var(--line)}
-  .cong-tab{background:none;border:none;font-family:inherit;font-size:17px;font-weight:500;color:var(--text-muted);
-    padding:0 2px 11px;position:relative;cursor:pointer}
-  .cong-tab.active{color:var(--ink);font-weight:700}
-  .cong-tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:2px;background:var(--ink)}
   /* 主視覺全幅（Subsplash 式） */
   .hero-carousel{margin:0 -20px;border-radius:0;height:470px;box-shadow:none}
   /* 教會生活：清爽列表（Subsplash 式） */
