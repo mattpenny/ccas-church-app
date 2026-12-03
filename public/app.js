@@ -609,6 +609,21 @@ async function renderHomeLatest() {
 }
 
 // 首頁「講道系列」格（原型設計）：信息數最多的 8 個系列，點擊直入系列內頁
+const CONGREGATIONS = {
+    yue: { eyebrow: '粵語堂 · CANTONESE CONGREGATION', times: '粵語崇拜 上午 9:00' },
+    guo: { eyebrow: '國語堂 · MANDARIN CONGREGATION', times: '國語崇拜 上午 10:45' },
+    eng: { eyebrow: 'ENGLISH CONGREGATION', times: 'English Worship 9:00 / 10:45' }
+};
+function setCongregation(key, btn) {
+    const c = CONGREGATIONS[key];
+    if (!c) return;
+    const eb = document.getElementById('heroEyebrow');
+    if (eb) eb.textContent = c.eyebrow;
+    const ht = document.getElementById('heroTimes');
+    if (ht) ht.textContent = c.times;
+    document.querySelectorAll('.cong-tab').forEach(b => b.classList.toggle('active', b === btn));
+}
+
 function filterSeries(q) {
     const needle = (q || '').trim();
     document.querySelectorAll('#seriesListContainer .series-card, #seriesRowsMobile .series-row').forEach(el => {
