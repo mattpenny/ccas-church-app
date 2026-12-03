@@ -473,6 +473,8 @@ a{-webkit-tap-highlight-color:transparent}
   #page-more>section.block:nth-of-type(2),
   #page-more>section.block:nth-of-type(3),
   #page-more>section.block:nth-of-type(4){grid-column:auto}
+  /* 即將舉行活動行只限手機版（Subsplash 列表），桌面版維持原有三行 */
+  .cl-events-row{display:none}
   /* 更多：每組連結收成一個白色面板（原型） */
   #page-more .rows{background:var(--card);border-radius:20px;box-shadow:var(--shadow-sm);overflow:hidden}
   #page-more .row{background:none;box-shadow:none;border-radius:0;margin:0}
